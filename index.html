@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solo Seller Profit, Tax &amp; Cashflow Toolkit | Instant Crypto Checkout</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; margin: 0; background: #0b1120; color: #f8fafc; line-height: 1.6; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 36px 20px; }
+    .hero { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #334155; border-radius: 18px; padding: 36px 28px; }
+    h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.25; }
+    .sub { color: #cbd5e1; margin: 0; }
+    .box { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 22px; margin-top: 24px; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label { font-size: 13px; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; }
+    .result { background: #0f172a; border-radius: 10px; padding: 14px; font-weight: 600; color: #38bdf8; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 22px; }
+    .price { font-size: 22px; font-weight: 700; color: #38bdf8; margin: 8px 0; }
+    .pay { background: #1e293b; border: 1px solid #2563eb; border-radius: 14px; padding: 22px; margin-top: 28px; }
+    code { background: #0f172a; padding: 6px 10px; border-radius: 6px; display: inline-block; word-break: break-all; color: #a5f3fc; }
+    button { margin-top: 10px; background: #2563eb; color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Stop Guessing Your Real Net Profit.<br />Instant Margin, Cashflow &amp; Break-Even ROAS Toolkit.</h1>
+      <p class="sub">Built for solo e-commerce sellers, indie founders, and Web3 freelancers worldwide. Zero fluff, instant calculation.</p>
+    </section>
+
+    <section class="box">
+      <h2 style="margin-top:0;">Live Interactive Demo</h2>
+      <div class="row">
+        <div><label>Selling Price ($)</label><input id="p" type="number" value="49" oninput="calc()" /></div>
+        <div><label>Unit Cost ($)</label><input id="c" type="number" value="15" oninput="calc()" /></div>
+        <div><label>Shipping / Fulfillment ($)</label><input id="s" type="number" value="6" oninput="calc()" /></div>
+        <div><label>Platform + Payment Fee (%)</label><input id="f" type="number" value="8" oninput="calc()" /></div>
+      </div>
+      <div class="result" id="out"></div>
+    </section>
+
+    <h2>Choose Your Package</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Starter Toolkit</h3>
+        <div class="price">$19 USDC</div>
+        <p>Full Python + CSV margin, cashflow lag simulator, and invoice generator pack.</p>
+      </div>
+      <div class="card">
+        <h3>Custom Automation</h3>
+        <div class="price">$49 USDC</div>
+        <p>Tailored spreadsheet/script setup for your exact store or freelance workflow (48h delivery).</p>
+      </div>
+      <div class="card">
+        <h3>Full Ops Suite</h3>
+        <div class="price">$110 USDC</div>
+        <p>Multi-channel order consolidation, cashflow alerts, client CRM, and 7-day support.</p>
+      </div>
+    </div>
+
+    <section class="pay">
+      <h2 style="margin-top:0;">Pay with USDC / USDT (Base · Arbitrum · Polygon · Ethereum)</h2>
+      <code>0x5Daef5FB175add23676116610235Dd4448CF1157</code><br />
+      <button onclick="navigator.clipboard.writeText('0x5Daef5FB175add23676116610235Dd4448CF1157');this.textContent='Copied!';">Copy Wallet Address</button>
+      <p style="font-size:13px;color:#94a3b8;margin-bottom:0;">Send your TXID after transfer to receive instant delivery.</p>
+    </section>
+  </div>
+  <script>
+    function calc() {
+      const p = Number(document.getElementById('p').value) || 0;
+      const c = Number(document.getElementById('c').value) || 0;
+      const s = Number(document.getElementById('s').value) || 0;
+      const f = (Number(document.getElementById('f').value) || 0) / 100;
+      const fee = p * f;
+      const net = p - c - s - fee;
+      const mr = p ? ((net / p) * 100).toFixed(1) : 0;
+      const roas = net > 0 ? Math.round((p / net) * 100) : 0;
+      document.getElementById('out').textContent =
+        `Fee $${fee.toFixed(2)} → Net Profit $${net.toFixed(2)} (${mr}% margin · Break-even ROAS ${roas}%)`;
+    }
+    calc();
+  </script>
+</body>
+</html>
