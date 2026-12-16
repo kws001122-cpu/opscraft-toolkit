@@ -13,14 +13,25 @@
     .box { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 22px; margin-top: 24px; }
     .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
     label { font-size: 13px; color: #94a3b8; display: block; margin-bottom: 4px; }
-    input { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; font-family: inherit; }
+    select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, #94a3b8 50%), linear-gradient(135deg, #94a3b8 50%, transparent 50%); background-position: calc(100% - 18px) 18px, calc(100% - 13px) 18px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
     .result { background: #0f172a; border-radius: 10px; padding: 14px; font-weight: 600; color: #38bdf8; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
     .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 22px; }
     .price { font-size: 22px; font-weight: 700; color: #38bdf8; margin: 8px 0; }
     .pay { background: #1e293b; border: 1px solid #2563eb; border-radius: 14px; padding: 22px; margin-top: 28px; }
     code { background: #0f172a; padding: 6px 10px; border-radius: 6px; display: inline-block; word-break: break-all; color: #a5f3fc; }
-    button { margin-top: 10px; background: #2563eb; color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    button { margin-top: 10px; background: #2563eb; color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-family: inherit; font-size: 14px; }
+    button:hover { background: #1d4ed8; }
+    button.ghost { background: transparent; border: 1px solid #475569; color: #cbd5e1; }
+    button.ghost:hover { background: #0f172a; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .hint { font-size: 13px; color: #94a3b8; margin: 6px 0 0; }
+    .warn { color: #fbbf24; font-size: 13px; margin-top: 10px; }
+    .preview { margin-top: 16px; }
+    .preview pre { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 14px; font-size: 12.5px; color: #cbd5e1; white-space: pre-wrap; word-break: break-word; margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .mail { color: #a5f3fc; }
+    footer { margin-top: 32px; font-size: 12px; color: #64748b; text-align: center; }
   </style>
 </head>
 <body>
@@ -47,27 +58,94 @@
         <h3>Starter Toolkit</h3>
         <div class="price">$19 USDC</div>
         <p>Full Python + CSV margin, cashflow lag simulator, and invoice generator pack.</p>
+        <button class="ghost" onclick="pick('starter')">Order Starter — $19</button>
       </div>
       <div class="card">
         <h3>Custom Automation</h3>
         <div class="price">$49 USDC</div>
         <p>Tailored spreadsheet/script setup for your exact store or freelance workflow (48h delivery).</p>
+        <button class="ghost" onclick="pick('custom')">Order Custom — $49</button>
       </div>
       <div class="card">
         <h3>Full Ops Suite</h3>
         <div class="price">$110 USDC</div>
         <p>Multi-channel order consolidation, cashflow alerts, client CRM, and 7-day support.</p>
+        <button class="ghost" onclick="pick('full')">Order Full Ops — $110</button>
       </div>
     </div>
 
     <section class="pay">
       <h2 style="margin-top:0;">Pay with USDC / USDT (Base · Arbitrum · Polygon · Ethereum)</h2>
       <code>0x5Daef5FB175add23676116610235Dd4448CF1157</code><br />
-      <button onclick="navigator.clipboard.writeText('0x5Daef5FB175add23676116610235Dd4448CF1157');this.textContent='Copied!';">Copy Wallet Address</button>
-      <p style="font-size:13px;color:#94a3b8;margin-bottom:0;">Send your TXID after transfer to receive instant delivery.</p>
+      <button onclick="navigator.clipboard.writeText('0x5Daef5FB175add23676116610235Dd4448CF1157');this.textContent='Copied!';setTimeout(()=>{this.textContent='Copy Wallet Address'},1500);">Copy Wallet Address</button>
+      <p class="hint">Send your TXID after transfer to receive instant delivery. Fill the order form below and it opens your email app with everything already written.</p>
     </section>
+
+    <section class="box" id="order">
+      <h2 style="margin-top:0;">1-Click Order &amp; TXID</h2>
+      <p class="sub">Pick your package and the chain you paid on, paste the transaction hash, and press send. Delivery link comes back to your email — usually within a few hours. No payment yet? Send the form with your question instead.</p>
+
+      <div class="row" style="margin-top:16px;">
+        <div>
+          <label for="pkg">Package</label>
+          <select id="pkg" onchange="render()">
+            <option value="starter">Starter Toolkit — $19 USDC</option>
+            <option value="custom">Custom Automation — $49 USDC</option>
+            <option value="full">Full Ops Suite — $110 USDC</option>
+            <option value="question">Not sure yet — I have a question</option>
+          </select>
+        </div>
+        <div>
+          <label for="chain">Chain you paid on</label>
+          <select id="chain" onchange="render()">
+            <option value="Polygon">Polygon</option>
+            <option value="Base">Base</option>
+            <option value="Arbitrum">Arbitrum</option>
+            <option value="Ethereum">Ethereum</option>
+            <option value="Not paid yet">Not paid yet</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="txid">TXID / transaction hash (or your question)</label>
+          <input id="txid" type="text" placeholder="0x… or ask anything" oninput="render()" autocomplete="off" spellcheck="false" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="email">Your email (where we send the delivery link)</label>
+          <input id="email" type="email" placeholder="you@example.com" oninput="render()" autocomplete="email" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button onclick="sendOrder()">Send order by email</button>
+        <button class="ghost" onclick="copyOrder()" id="copyBtn">Copy order form</button>
+      </div>
+      <div class="warn" id="warn" hidden></div>
+
+      <div class="preview">
+        <label>What we receive</label>
+        <pre id="preview"></pre>
+      </div>
+      <p class="hint">Orders and TXIDs go only to <a class="mail" href="mailto:kws001122@gmail.com">kws001122@gmail.com</a>. We never ask for your seed phrase or private key — never send them.</p>
+    </section>
+
+    <footer>OpsCraft Toolkit · self-serve digital products · orders: kws001122@gmail.com</footer>
   </div>
   <script>
+    var MAIL = 'kws001122@gmail.com';
+    var WALLET = '0x5Daef5FB175add23676116610235Dd4448CF1157';
+    var PACKAGES = {
+      starter: { name: 'Starter Toolkit', price: 19 },
+      custom: { name: 'Custom Automation', price: 49 },
+      full: { name: 'Full Ops Suite', price: 110 },
+      question: { name: 'Question / Not sure yet', price: 0 }
+    };
+
     function calc() {
       const p = Number(document.getElementById('p').value) || 0;
       const c = Number(document.getElementById('c').value) || 0;
@@ -80,7 +158,113 @@
       document.getElementById('out').textContent =
         `Fee $${fee.toFixed(2)} → Net Profit $${net.toFixed(2)} (${mr}% margin · Break-even ROAS ${roas}%)`;
     }
+
+    function val(id) { return (document.getElementById(id).value || '').trim(); }
+
+    function pick(key) {
+      document.getElementById('pkg').value = key;
+      render();
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('txid').focus({ preventScroll: true });
+    }
+
+    function buildOrder() {
+      const key = document.getElementById('pkg').value;
+      const pkg = PACKAGES[key] || PACKAGES.starter;
+      const chain = document.getElementById('chain').value;
+      const txid = val('txid');
+      const email = val('email');
+      const paid = chain === 'Not paid yet' || key === 'question' ? 'No payment yet' : ('Paid · ' + chain);
+
+      const subject = key === 'question'
+        ? '[OpsCraft] Question about the toolkit'
+        : '[OpsCraft] Order · ' + pkg.name + ' ($' + pkg.price + ') · ' + chain + (txid ? ' · ' + shortHash(txid) : '');
+
+      const lines = [
+        'Package: ' + pkg.name + (pkg.price ? ' — $' + pkg.price + ' USDC' : ''),
+        'Chain: ' + chain,
+        'Status: ' + paid,
+        (key === 'question' ? 'Question: ' : 'TXID: ') + (txid || (key === 'question' ? '(write your question)' : '(not sent yet)')),
+        'Reply to: ' + (email || '(fill in your email)'),
+        '',
+        'Notes / question:',
+        '(write here)',
+        '',
+        '---',
+        'Sent from the OpsCraft toolkit order form.',
+        'Wallet on the page: ' + WALLET
+      ];
+      const body = lines.join(String.fromCharCode(13, 10));
+      const href = 'mailto:' + MAIL
+        + '?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(body);
+      return { key: key, pkg: pkg, chain: chain, txid: txid, email: email, subject: subject, body: body, href: href };
+    }
+
+    function shortHash(h) { return /^0x[0-9a-fA-F]{16,}$/.test(h) ? h.slice(0, 10) + '…' + h.slice(-6) : h.slice(0, 40); }
+
+    function render() {
+      const o = buildOrder();
+      document.getElementById('preview').textContent = 'To: ' + MAIL + '\nSubject: ' + o.subject + '\n\n' + o.body;
+      document.getElementById('warn').hidden = true;
+    }
+
+    function warn(msg, info) {
+      const w = document.getElementById('warn');
+      w.textContent = msg;
+      w.style.color = info ? '#38bdf8' : '#fbbf24';
+      w.hidden = false;
+    }
+
+    function sendOrder() {
+      const o = buildOrder();
+      if (!o.email) { warn('Add your email so the delivery link can reach you.'); document.getElementById('email').focus(); return; }
+      if (!o.txid) { warn('Paste your TXID (or write your question) before sending.'); document.getElementById('txid').focus(); return; }
+      window.location.href = o.href;
+      warn('Your email app should open with the order filled in — just press send there. If nothing opened, copy the order form and mail it to ' + MAIL + '.', true);
+    }
+
+    function copyOrder() {
+      const o = buildOrder();
+      const text = 'To: ' + MAIL + '\nSubject: ' + o.subject + '\n\n' + o.body;
+      const done = function () {
+        const b = document.getElementById('copyBtn');
+        b.textContent = 'Copied!';
+        setTimeout(function () { b.textContent = 'Copy order form'; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done); });
+      } else {
+        legacyCopy(text, done);
+      }
+    }
+
+    function legacyCopy(text, done) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { warn('Copy blocked by your browser — select the text under "What we receive" and copy it.'); }
+      document.body.removeChild(ta);
+    }
+
+    // Deep link support: ?package=custom&chain=Base
+    (function () {
+      const q = new URLSearchParams(window.location.search);
+      const k = q.get('package');
+      if (k && PACKAGES[k]) document.getElementById('pkg').value = k;
+      const ch = q.get('chain');
+      if (ch) {
+        const sel = document.getElementById('chain');
+        for (let i = 0; i < sel.options.length; i++) if (sel.options[i].value.toLowerCase() === ch.toLowerCase()) sel.selectedIndex = i;
+      }
+    })();
+
     calc();
+    render();
   </script>
 </body>
 </html>
