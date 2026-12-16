@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Break-Even ROAS &amp; True Margin Calculator (Free, No Signup)</title>
+  <meta name="description" content="Free break-even ROAS and true profit calculator for solo e-commerce sellers. Enter price, product cost, shipping and fees to see net profit, margin and the ROAS your ads must hit. No account, no signup, nothing stored." />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; margin: 0; background: #0b1120; color: #f8fafc; line-height: 1.6; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 56px; }
+    h1 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; }
+    h2 { font-size: 19px; margin: 28px 0 10px; }
+    p.sub { color: #cbd5e1; margin: 0 0 4px; }
+    .note { color: #94a3b8; font-size: 13px; }
+    .box { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 18px; margin-top: 20px; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    label { font-size: 13px; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input { width: 100%; box-sizing: border-box; padding: 11px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 16px; }
+    .big { background: #0f172a; border-radius: 10px; padding: 16px; margin-top: 16px; }
+    .big .k { font-size: 22px; font-weight: 700; color: #38bdf8; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    td { padding: 5px 0; border-bottom: 1px solid #1f2b41; }
+    td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: #e2e8f0; }
+    code { background: #0f172a; padding: 2px 6px; border-radius: 5px; color: #a5f3fc; font-size: 13px; }
+    footer { margin-top: 32px; font-size: 13px; color: #94a3b8; }
+    footer a { color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Break-Even ROAS &amp; True Margin Calculator</h1>
+    <p class="sub">For solo e-commerce sellers. No account, no signup, nothing you type is stored or sent anywhere.</p>
+
+    <section class="box">
+      <div class="row">
+        <div><label>Selling price ($)</label><input id="p" type="number" inputmode="decimal" value="39" oninput="calc()" /></div>
+        <div><label>Product cost per unit ($)</label><input id="c" type="number" inputmode="decimal" value="9" oninput="calc()" /></div>
+        <div><label>Shipping / fulfillment per order ($)</label><input id="s" type="number" inputmode="decimal" value="6" oninput="calc()" /></div>
+        <div><label>Platform + payment fees (%)</label><input id="f" type="number" inputmode="decimal" value="5.9" oninput="calc()" /></div>
+        <div><label>Fixed fee per order ($)</label><input id="ff" type="number" inputmode="decimal" value="0.30" oninput="calc()" /></div>
+        <div><label>Refunds / returns (%)</label><input id="r" type="number" inputmode="decimal" value="0" oninput="calc()" /></div>
+      </div>
+
+      <div class="big">
+        <div class="note">Break-even ROAS</div>
+        <div class="k" id="roas">—</div>
+        <div class="note" id="roasNote"></div>
+      </div>
+      <div class="big">
+        <div class="note">Net profit per order / margin</div>
+        <div class="k" id="net">—</div>
+        <div class="note" id="netNote"></div>
+      </div>
+
+      <h2 style="margin-top:22px;">How it is calculated</h2>
+      <p class="note">Every line is shown, so you can check the answer by hand.</p>
+      <table>
+        <tr><td>Revenue kept (price × (1 − refund %))</td><td id="s1">—</td></tr>
+        <tr><td>− Product cost</td><td id="s2">—</td></tr>
+        <tr><td>− Shipping / fulfillment</td><td id="s3">—</td></tr>
+        <tr><td>− Platform + payment fees (price × fee % + fixed fee)</td><td id="s4">—</td></tr>
+        <tr><td>= Profit before ads (= max cost per order)</td><td id="s5">—</td></tr>
+        <tr><td>Profit before ads ÷ revenue kept = margin before ads</td><td id="s6">—</td></tr>
+        <tr><td>Break-even ROAS = 1 ÷ margin before ads</td><td id="s7">—</td></tr>
+      </table>
+      <p class="note" style="margin-top:10px;">
+        Break-even ROAS is the return at which an order pays for itself and leaves nothing. Below it, every order loses money; above it, the extra is profit.
+        If a campaign reports less than the number above, the ad is not the problem to scale — the margin is.
+      </p>
+    </section>
+
+    <footer>
+      <p>This page runs entirely in your browser: no cookies, no analytics, no signup. Bookmark it and come back with today's costs.</p>
+      <p>Need the cash-flow version of this (the gap between ad spend today and the payout that lands next week)? That is part of the <a href="./">OpsCraft Toolkit</a>.</p>
+    </footer>
+  </div>
+
+  <script>
+    function money(n) { return (n < 0 ? "-$" : "$") + Math.abs(n).toFixed(2); }
+    function calc() {
+      const p  = Number(document.getElementById('p').value) || 0;
+      const c  = Number(document.getElementById('c').value) || 0;
+      const s  = Number(document.getElementById('s').value) || 0;
+      const f  = (Number(document.getElementById('f').value) || 0) / 100;
+      const ff = Number(document.getElementById('ff').value) || 0;
+      const r  = (Number(document.getElementById('r').value) || 0) / 100;
+
+      const revenue = p * (1 - r);
+      const fee = p * f + ff;
+      const net = revenue - c - s - fee;
+      const margin = revenue > 0 ? net / revenue : 0;
+      const roas = margin > 0 ? 1 / margin : 0;
+
+      document.getElementById('roas').textContent = margin > 0 ? roas.toFixed(2) + "x" : "not reachable";
+      document.getElementById('roasNote').textContent = margin > 0
+        ? "Your ads must return at least " + roas.toFixed(2) + "x to break even on an order."
+        : "Costs are equal to or above revenue, so no ad return breaks even. Fix the margin first.";
+
+      document.getElementById('net').textContent = money(net) + "  (" + (margin * 100).toFixed(1) + "%)";
+      document.getElementById('netNote').textContent = "This is also the most you can pay to acquire one order and still break even.";
+
+      document.getElementById('s1').textContent = money(revenue);
+      document.getElementById('s2').textContent = "−" + money(c).replace('$-', '$');
+      document.getElementById('s3').textContent = "−" + money(s).replace('$-', '$');
+      document.getElementById('s4').textContent = "−" + money(fee).replace('$-', '$');
+      document.getElementById('s5').textContent = money(net);
+      document.getElementById('s6').textContent = (margin * 100).toFixed(1) + "%";
+      document.getElementById('s7').textContent = margin > 0 ? (1 / margin).toFixed(2) + "x" : "—";
+    }
+    calc();
+  </script>
+</body>
+</html>
