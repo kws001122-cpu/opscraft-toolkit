@@ -3,184 +3,341 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Solo Seller Profit, Tax &amp; Cashflow Toolkit | USDC, PayPal &amp; Payoneer Checkout</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; margin: 0; background: #0b1120; color: #f8fafc; line-height: 1.6; }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 36px 20px; }
-    .hero { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #334155; border-radius: 18px; padding: 36px 28px; }
-    h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.25; }
-    .sub { color: #cbd5e1; margin: 0; }
-    .box { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 22px; margin-top: 24px; }
-    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    label { font-size: 13px; color: #94a3b8; display: block; margin-bottom: 4px; }
-    input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; font-family: inherit; }
-    select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, #94a3b8 50%), linear-gradient(135deg, #94a3b8 50%, transparent 50%); background-position: calc(100% - 18px) 18px, calc(100% - 13px) 18px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
-    .result { background: #0f172a; border-radius: 10px; padding: 14px; font-weight: 600; color: #38bdf8; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 22px; }
-    .price { font-size: 22px; font-weight: 700; color: #38bdf8; margin: 8px 0; }
-    .pay { background: #1e293b; border: 1px solid #2563eb; border-radius: 14px; padding: 22px; margin-top: 28px; }
-    code { background: #0f172a; padding: 6px 10px; border-radius: 6px; display: inline-block; word-break: break-all; color: #a5f3fc; }
-    button { margin-top: 10px; background: #2563eb; color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-family: inherit; font-size: 14px; }
-    button:hover { background: #1d4ed8; }
-    button.ghost { background: transparent; border: 1px solid #475569; color: #cbd5e1; }
-    button.ghost:hover { background: #0f172a; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .hint { font-size: 13px; color: #94a3b8; margin: 6px 0 0; }
-    .warn { color: #fbbf24; font-size: 13px; margin-top: 10px; }
-    .preview { margin-top: 16px; }
-    .preview pre { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 14px; font-size: 12.5px; color: #cbd5e1; white-space: pre-wrap; word-break: break-word; margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .mail { color: #a5f3fc; }
-    footer { margin-top: 32px; font-size: 12px; color: #64748b; text-align: center; }
-  </style>
+  <title>OpsCraft Profit &amp; ROAS Kit — Excel workbook for e-commerce sellers ($19)</title>
+  <meta name="description" content="A real Excel workbook for solo e-commerce sellers: what you keep per SKU after marketplace fees, payment fees, refunds, shipping and ad spend, plus the break-even ROAS your ads must hit. 5 sheets, 554 live formulas, no macros. $19, delivered by email after an invoice." />
+  <link rel="canonical" href="https://kws001122-cpu.github.io/opscraft-toolkit/" />
+  <meta property="og:type" content="product" />
+  <meta property="og:title" content="OpsCraft Profit &amp; ROAS Kit — know what you actually keep per order" />
+  <meta property="og:description" content="Excel workbook for solo sellers: per-SKU profit after every fee, real net margin, and the break-even ROAS your ads must hit. 5 sheets, 554 formulas, no macros. $19 by invoice." />
+  <meta property="og:url" content="https://kws001122-cpu.github.io/opscraft-toolkit/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#0b1120" />
   <meta name="nologin-verified" content="kws001122-cpu-github-io-opscraft-toolkit" />
+  <style>
+    :root{
+      --bg:#0b1120; --panel:#121a2b; --panel-2:#172033; --line:#28324a; --line-soft:#1e2740;
+      --ink:#f3f6fb; --ink-soft:#c3cddd; --muted:#8d9ab2; --accent:#38bdf8; --accent-2:#22d3ee;
+      --good:#34d399; --bad:#fb7185; --warn:#fbbf24; --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#152341 0%,#0b1120 55%,#080d18 100%);
+      color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI","Noto Sans KR",sans-serif;line-height:1.62;-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+    header.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(11,17,32,.82);border-bottom:1px solid var(--line-soft)}
+    .top-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+    .brand{display:flex;align-items:baseline;gap:9px;color:var(--ink)}
+    .brand b{font-size:16px;letter-spacing:-.02em}
+    .brand span{font-size:12px;color:var(--muted)}
+    nav.top-nav{display:flex;gap:20px;font-size:14px;color:var(--ink-soft);flex-wrap:wrap}
+    nav.top-nav a{color:var(--ink-soft)}
+    nav.top-nav a:hover{color:#fff}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#38bdf8,#0ea5e9);color:#04121e;
+      font-weight:700;font-size:14.5px;padding:11px 18px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;text-decoration:none}
+    .btn:hover{text-decoration:none;filter:brightness(1.06)}
+    .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink-soft);font-weight:600}
+    .btn.ghost:hover{border-color:#3d4a68;color:#fff}
+    .hero{padding:64px 0 26px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2);
+      border:1px solid rgba(56,189,248,.35);border-radius:999px;padding:5px 12px;background:rgba(56,189,248,.07);margin:0 0 18px}
+    h1{font-size:clamp(30px,4.6vw,47px);line-height:1.14;letter-spacing:-.035em;margin:0 0 16px;max-width:19ch}
+    .lead{font-size:17.5px;color:var(--ink-soft);max-width:62ch;margin:0 0 26px}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--muted)}
+    .facts li{display:flex;align-items:center;gap:8px}
+    .facts b{color:var(--ink);font-size:14px}
+    section{padding:44px 0}
+    h2{font-size:clamp(22px,2.7vw,29px);letter-spacing:-.028em;margin:0 0 8px}
+    .sec-sub{color:var(--muted);margin:0 0 26px;font-size:15px;max-width:70ch}
+    .card{background:linear-gradient(180deg,rgba(23,32,51,.9),rgba(18,26,43,.9));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+    .grid{display:grid;gap:16px}
+    .grid.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+    .grid.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+    /* demo */
+    .demo{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#131c2f,#0f1728);padding:24px}
+    .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+    label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+    input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #33405c;background:#0b1322;color:#fff;font-size:15px;font-family:inherit}
+    input:focus,select:focus,textarea:focus{outline:2px solid rgba(56,189,248,.5);outline-offset:1px;border-color:#3b82f6}
+    .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:20px}
+    .stat{background:#0a1220;border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px}
+    .stat .k{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+    .stat .v{font-size:23px;font-weight:750;letter-spacing:-.02em;margin-top:4px;color:var(--accent)}
+    .stat .v.bad{color:var(--bad)} .stat .v.good{color:var(--good)}
+    .hint{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+    /* sheets */
+    .sheet{display:flex;gap:16px;align-items:flex-start}
+    .sheet .num{flex:0 0 34px;height:34px;border-radius:9px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);
+      color:var(--accent);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+    .sheet h3{margin:2px 0 4px;font-size:16px}
+    .sheet code{font-size:12.5px;color:var(--accent-2);background:#0a1220;padding:2px 7px;border-radius:6px;border:1px solid var(--line-soft)}
+    .sheet p{margin:6px 0 0;font-size:14px;color:var(--ink-soft)}
+    /* lists */
+    ul.ticks{list-style:none;padding:0;margin:14px 0 0;font-size:14.5px;color:var(--ink-soft)}
+    ul.ticks li{position:relative;padding-left:24px;margin:9px 0}
+    ul.ticks li:before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+    ul.cross li:before{background:var(--bad)}
+    /* order */
+    .order-box{border:1px solid #2b62a8;border-radius:20px;background:linear-gradient(180deg,rgba(24,44,78,.85),rgba(14,24,42,.9));padding:26px}
+    .price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+    .price{font-size:40px;font-weight:800;letter-spacing:-.03em;color:#fff}
+    .price small{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0}
+    .step{background:#0c1526;border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--ink-soft)}
+    .step b{display:block;color:#fff;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+    form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+    .pill{font-size:12.5px;color:var(--muted)}
+    pre.preview{background:#08101d;border:1px solid var(--line-soft);border-radius:12px;padding:14px;font-size:12.5px;color:var(--ink-soft);
+      white-space:pre-wrap;word-break:break-word;margin:14px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    .note-line{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+    /* faq */
+    details.faq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+    details.faq summary{cursor:pointer;font-weight:650;font-size:15px;color:#fff;list-style:none}
+    details.faq summary::-webkit-details-marker{display:none}
+    details.faq summary:after{content:"+";float:right;color:var(--muted);font-weight:400}
+    details.faq[open] summary:after{content:"–"}
+    details.faq p{margin:10px 0 0;font-size:14.5px;color:var(--ink-soft)}
+    /* footer */
+    footer{margin-top:20px;border-top:1px solid var(--line-soft);background:#080d18;padding:34px 0 46px;font-size:13px;color:var(--muted)}
+    .foot-top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+    .foot-brand{font-weight:700;color:var(--ink);font-size:14px}
+    .foot-legal{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line-soft);font-size:11.5px;line-height:1.8;color:#7c89a1}
+    .foot-legal a{color:#9fb6d4}
+    .copyright{margin:14px 0 0;font-size:12px;color:#5f6b80}
+    @media (max-width:700px){nav.top-nav{display:none}.hero{padding:44px 0 18px}}
+    .skip{position:absolute;left:-9999px}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Product",
+    "name":"OpsCraft Profit & ROAS Kit v1",
+    "description":"Excel workbook for solo e-commerce sellers: per-SKU net profit after marketplace fees, payment fees, refunds, shipping and ad spend; real net margin; break-even ROAS and CPA planning. 5 sheets, 554 live formulas, no macros.",
+    "brand":{"@type":"Brand","name":"OpsCraft"},
+    "category":"Business spreadsheet template",
+    "offers":{
+      "@type":"Offer",
+      "url":"https://kws001122-cpu.github.io/opscraft-toolkit/#order",
+      "price":"19.00","priceCurrency":"USD","availability":"https://schema.org/InStock",
+      "seller":{"@type":"Organization","name":"Knot (노트)","email":"kws001122@gmail.com",
+        "address":{"@type":"PostalAddress","streetAddress":"5-9 Dulle 3na-gil, Seongdong-gu","addressLocality":"Seoul","addressCountry":"KR"}}
+    }
+  }
+  </script>
 </head>
 <body>
-  <div class="wrap">
-    <section class="hero">
-      <h1>Stop Guessing Your Real Net Profit.<br />Instant Margin, Cashflow &amp; Break-Even ROAS Toolkit.</h1>
-      <p class="sub">Built for solo e-commerce sellers, indie founders, and Web3 freelancers worldwide. Zero fluff, instant calculation. Pay in USDC, or ask for a PayPal / Payoneer invoice and pay by card.</p>
-    </section>
+<a class="skip" href="#main">Skip to content</a>
 
-    <section class="box">
-      <h2 style="margin-top:0;">Live Interactive Demo</h2>
-      <div class="row">
-        <div><label>Selling Price ($)</label><input id="p" type="number" value="49" oninput="calc()" /></div>
-        <div><label>Unit Cost ($)</label><input id="c" type="number" value="15" oninput="calc()" /></div>
-        <div><label>Shipping / Fulfillment ($)</label><input id="s" type="number" value="6" oninput="calc()" /></div>
-        <div><label>Platform + Payment Fee (%)</label><input id="f" type="number" value="8" oninput="calc()" /></div>
-      </div>
-      <div class="result" id="out"></div>
-    </section>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./"><b>OpsCraft</b><span>tools for solo sellers</span></a>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#inside">What's inside</a>
+      <a href="#free">Free calculators</a>
+      <a href="#order">Order · $19</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://kws001122-cpu.github.io/kits/">Excel kit store ↗</a>
+    </nav>
+    <a class="btn" href="#order">Get the kit — $19</a>
+  </div>
+</header>
 
-    <h2>Choose Your Package</h2>
-    <p class="hint" style="margin:-4px 0 12px">One-time price. Pay with USDC, or ask for a <b>PayPal / Payoneer invoice</b> — no crypto wallet needed.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Starter Toolkit</h3>
-        <div class="price">$19</div>
-        <p>Full Python + CSV margin, cashflow lag simulator, and invoice generator pack.</p>
-        <button class="ghost" onclick="pick('starter')">Order Starter — $19</button>
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Excel workbook · one-time $19 · delivered by email</p>
+      <h1>Know what you actually keep on every order.</h1>
+      <p class="lead">
+        OpsCraft Profit &amp; ROAS Kit is a real <b>.xlsx</b> workbook — not a course, not a subscription, not a dashboard you have to sign in to.
+        It takes your prices, marketplace and payment fees, COGS, shipping, returns and ad spend and shows the two numbers that decide
+        whether a shop makes money: <b>your real net margin</b> and <b>the break-even ROAS your ads must hit</b>.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="#order">Get the kit — $19</a>
+        <a class="btn ghost" href="#inside">See the 5 sheets</a>
+        <a class="btn ghost" href="./calculator.html">Try the free ROAS calculator</a>
       </div>
-      <div class="card">
-        <h3>Custom Automation</h3>
-        <div class="price">$49</div>
-        <p>Tailored spreadsheet/script setup for your exact store or freelance workflow (48h delivery).</p>
-        <button class="ghost" onclick="pick('custom')">Order Custom — $49</button>
-      </div>
-      <div class="card">
-        <h3>Full Ops Suite</h3>
-        <div class="price">$110</div>
-        <p>Multi-channel order consolidation, cashflow alerts, client CRM, and 7-day support.</p>
-        <button class="ghost" onclick="pick('full')">Order Full Ops — $110</button>
+      <ul class="facts">
+        <li><b>5</b> sheets</li>
+        <li><b>554</b> live formulas</li>
+        <li><b>0</b> macros · no login</li>
+        <li>Excel · Google Sheets · LibreOffice</li>
+        <li>English workbook + quick-start guide</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap">
+      <h2>Try the maths first</h2>
+      <p class="sec-sub">Four inputs, the same arithmetic the workbook runs on 21 SKUs across 5 channels at once. Nothing you type leaves this page.</p>
+      <div class="demo">
+        <div class="fields">
+          <div><label for="d-price">Selling price ($)</label><input id="d-price" type="number" min="0" step="0.01" value="49" /></div>
+          <div><label for="d-cost">Unit cost / COGS ($)</label><input id="d-cost" type="number" min="0" step="0.01" value="15" /></div>
+          <div><label for="d-ship">Shipping + packaging ($)</label><input id="d-ship" type="number" min="0" step="0.01" value="6" /></div>
+          <div><label for="d-fee">Marketplace + payment fee (%)</label><input id="d-fee" type="number" min="0" step="0.1" value="11.9" /></div>
+          <div><label for="d-ret">Return rate (%)</label><input id="d-ret" type="number" min="0" step="0.1" value="3" /></div>
+          <div><label for="d-ads">Ad spend per order ($)</label><input id="d-ads" type="number" min="0" step="0.01" value="8" /></div>
+        </div>
+        <div class="out">
+          <div class="stat"><div class="k">Net profit / order</div><div class="v" id="d-net">—</div></div>
+          <div class="stat"><div class="k">Real net margin</div><div class="v" id="d-margin">—</div></div>
+          <div class="stat"><div class="k">Break-even ROAS</div><div class="v" id="d-roas">—</div></div>
+          <div class="stat"><div class="k">Status</div><div class="v" id="d-status">—</div></div>
+        </div>
+        <p class="hint">In the workbook, returns are modelled conservatively: a returned order is refunded in full while COGS and outbound shipping are still spent, plus a per-return handling cost.
+          The file also carries fixed monthly costs, a channel breakdown, two charts and a CPA ladder.</p>
       </div>
     </div>
+  </section>
 
-    <section class="pay">
-      <h2 style="margin-top:0;">Option 1 · Pay with USDC / USDT (Base · Arbitrum · Polygon · Ethereum)</h2>
-      <code>0x5Daef5FB175add23676116610235Dd4448CF1157</code><br />
-      <button onclick="navigator.clipboard.writeText('0x5Daef5FB175add23676116610235Dd4448CF1157');this.textContent='Copied!';setTimeout(()=>{this.textContent='Copy Wallet Address'},1500);">Copy Wallet Address</button>
-      <p class="hint">Send your TXID after transfer to receive instant delivery. Fill the order form below and it opens your email app with everything already written.</p>
-    </section>
-
-    <section class="pay" style="border-color:#1f6f5c">
-      <h2 style="margin-top:0;">Option 2 · No crypto? Pay by PayPal or Payoneer invoice</h2>
-      <p class="sub" style="margin:0 0 10px">Same package, same price, card or bank payment. No wallet, no seed phrase, no chain selection.</p>
-      <ol style="margin:0;padding-left:20px;color:#cbd5e1;font-size:14px">
-        <li>Fill the order form below and choose <b>PayPal invoice</b> or <b>Payoneer (card/bank) invoice</b>, with the email that should receive the invoice.</li>
-        <li>We email you an invoice for the exact amount — pay it on the invoice's own link with a card or a bank transfer.</li>
-        <li>The files and delivery link come to the same email after the payment clears. Usually within a few hours.</li>
-      </ol>
-      <p class="hint">Invoices are issued privately by email; no payment details are published on this page.</p>
-    </section>
-
-    <section class="box" id="order">
-      <h2 style="margin-top:0;">Order form — USDC or invoice</h2>
-      <p class="sub">Pick your package and how you want to pay. Paying in USDC? Add the chain and paste the transaction hash. Want a PayPal or Payoneer invoice? Leave the email that should receive it and the invoice comes to you. No payment yet? Send the form with your question instead.</p>
-
-      <div class="row" style="margin-top:16px;">
-        <div>
-          <label for="pkg">Package</label>
-          <select id="pkg" onchange="render()">
-            <option value="starter">Starter Toolkit — $19</option>
-            <option value="custom">Custom Automation — $49</option>
-            <option value="full">Full Ops Suite — $110</option>
-            <option value="question">Not sure yet — I have a question</option>
-          </select>
-        </div>
-        <div>
-          <label for="pay">How you want to pay</label>
-          <select id="pay" onchange="syncPay(); render()">
-            <option value="usdc">USDC / USDT (crypto)</option>
-            <option value="paypal">PayPal invoice (card)</option>
-            <option value="payoneer">Payoneer invoice (card / bank)</option>
-            <option value="none">Not paid yet — send me an invoice</option>
-          </select>
-        </div>
-        <div id="chainWrap">
-          <label for="chain">Chain you paid on</label>
-          <select id="chain" onchange="render()">
-            <option value="Polygon">Polygon</option>
-            <option value="Base">Base</option>
-            <option value="Arbitrum">Arbitrum</option>
-            <option value="Ethereum">Ethereum</option>
-            <option value="Not paid yet">Not paid yet</option>
-          </select>
-        </div>
+  <section id="inside">
+    <div class="wrap">
+      <h2>What's inside <code style="font-size:13px;color:var(--accent-2);background:#0a1220;padding:3px 8px;border-radius:6px;border:1px solid var(--line-soft)">OpsCraft_Profit_ROAS_Kit_v1.xlsx</code></h2>
+      <p class="sec-sub">Five sheets, all built from editable cells and visible formulas. The file ships with sample data — 8 SKUs, one deliberately losing — so you can see every formula working the moment you open it, then replace it with your own numbers.</p>
+      <div class="grid g2">
+        <div class="card sheet"><div class="num">1</div><div><h3>Start_Here</h3><code>read me first</code><p>Quick start, cell-colour key (blue = your input, white = formula), fee assumptions and the licence, inside the workbook itself.</p></div></div>
+        <div class="card sheet"><div class="num">2</div><div><h3>Dashboard</h3><code>monthly snapshot</code><p>Net revenue, total fees, net profit, real net margin, blended break-even ROAS, channel breakdown, where every revenue dollar went, watchlist and two charts.</p></div></div>
+        <div class="card sheet"><div class="num">3</div><div><h3>SKU_Margin_Calc</h3><code>the engine</code><p>21 SKU rows × (5 channels + Custom): units, price, unit cost, shipping, packaging, return rate, return handling cost, ad spend → net profit, real margin, break-even ROAS per SKU.</p></div></div>
+        <div class="card sheet"><div class="num">4</div><div><h3>Ad_ROAS_Planner</h3><code>ads</code><p>Break-even ROAS, target ROAS, break-even CPA and target CPA, a profit simulation across 10 ROAS levels and an 8-step CPA ladder.</p></div></div>
+        <div class="card sheet"><div class="num">5</div><div><h3>Channel_Fees</h3><code>editable rates</code><p>Editable fee table for Shopify, Etsy, Amazon, WooCommerce and Custom: payment %, fixed fee, platform %, monthly plan. Every row looks its rates up from here, so editing one cell updates the whole file.</p></div></div>
       </div>
 
-      <div class="row">
-        <div>
-          <label for="txid" id="txidLabel">TXID / transaction hash (or your question)</label>
-          <input id="txid" type="text" placeholder="0x… or ask anything" oninput="render()" autocomplete="off" spellcheck="false" />
-        </div>
-      </div>
-
-      <div class="row">
-        <div>
-          <label for="email">Your email (where we send the delivery link)</label>
-          <input id="email" type="email" placeholder="you@example.com" oninput="render()" autocomplete="email" />
-        </div>
-      </div>
-
-      <div class="actions">
-        <button onclick="sendOrder()">Send order by email</button>
-        <button class="ghost" onclick="copyOrder()" id="copyBtn">Copy order form</button>
-      </div>
-      <div class="warn" id="warn" hidden></div>
-
-      <div class="preview">
-        <label>What we receive</label>
-        <pre id="preview"></pre>
-      </div>
-      <p class="hint">Orders, TXIDs and invoice requests go only to <a class="mail" href="mailto:kws001122@gmail.com">kws001122@gmail.com</a>. We never ask for your seed phrase or private key — never send them.</p>
-      <p class="hint" style="margin-top:14px">Prefer a file you keep and edit yourself? The same margin/ROAS maths ships as an Excel workbook (<b>$19</b>) in the <a class="mail" href="https://kws001122-cpu.github.io/kits/?kit=K2">6-kit Excel store</a> — PayPal or Payoneer invoice, Korean kits there too.</p>
-    </section>
-
-    <!-- FREE TOOLS -->
-    <section class="box" id="free-tools" style="margin-top:28px;">
-      <h2 style="margin-top:0;">Free tools — no signup, nothing stored</h2>
-      <p class="sub" style="margin-bottom:12px;">Free calculators that answer the questions people ask before they buy a template — no signup, nothing stored.</p>
-      <div class="grid" style="margin-top:0;">
+      <div class="grid g2" style="margin-top:16px">
         <div class="card">
-          <h3 style="margin-top:0;">Platform &amp; payment fee calculator</h3>
-          <p>What a Shopify, Stripe or PayPal order really pays you — plan fee, third-party fee, international card and currency conversion in one net number.</p>
-          <a href="./fee-calculator.html" style="color:#7dd3fc;font-weight:600;">Open the fee calculator →</a>
+          <h3 style="margin:0 0 2px;font-size:16px">What you get with the order</h3>
+          <ul class="ticks">
+            <li>The workbook <code>OpsCraft_Profit_ROAS_Kit_v1.xlsx</code> (5 sheets, 554 formulas, 0 macros)</li>
+            <li>A quick-start guide: fee setup, the 60-second start, and how each formula is built</li>
+            <li>Works in Excel, Google Sheets and LibreOffice Calc — no add-ins, nothing to install</li>
+            <li>Yours to keep and edit for your own shop; one buyer, unlimited copies for your own use</li>
+          </ul>
         </div>
         <div class="card">
-          <h3 style="margin-top:0;">Break-even ROAS &amp; true margin</h3>
-          <p>The ad return one order must hit before it makes money, with refunds and fixed fees included.</p>
-          <a href="./calculator.html" style="color:#7dd3fc;font-weight:600;">Open the ROAS calculator →</a>
-        </div>
-        <div class="card">
-          <h3 style="margin-top:0;">2027 labor cost calculator (KR)</h3>
-          <p>한국 소상공인용: 2027년 최저임금 10,700원·국민연금 10% 기준으로 주휴수당, 사업주 4대보험, 퇴직금 충당금까지 더한 월 총 인건비를 계산합니다. Korean small-business payroll: weekly holiday pay, employer social insurance and severance accrual in one monthly total.</p>
-          <a href="./labor-calculator.html" style="color:#7dd3fc;font-weight:600;">인건비 계산기 열기 →</a>
+          <h3 style="margin:0 0 2px;font-size:16px">Who it is for — and who it is not</h3>
+          <ul class="ticks">
+            <li>Solo sellers on Shopify, Etsy, Amazon or WooCommerce who price by gut feeling</li>
+            <li>Indie founders who cannot tell whether a 3.5× ROAS is winning or losing</li>
+            <li>Anyone who wants to see the formula, not trust a black-box app</li>
+          </ul>
+          <ul class="ticks cross">
+            <li>Not tax, accounting or legal advice</li>
+            <li>Not a live dashboard — it is a file you open and update monthly</li>
+          </ul>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <footer>OpsCraft Toolkit · self-serve digital products · orders: kws001122@gmail.com · payment: USDC, PayPal invoice, Payoneer invoice
+  <section id="free">
+    <div class="wrap">
+      <h2>Free calculators in the browser</h2>
+      <p class="sec-sub">No signup, no cookies, nothing stored. Good for a single question before you buy a workbook.</p>
+      <div class="grid g3">
+        <a class="card" href="./fee-calculator.html" style="color:inherit">
+          <h3 style="margin:0 0 6px;font-size:16px">Platform &amp; payment fee calculator</h3>
+          <p style="margin:0;font-size:14px;color:var(--ink-soft)">What a Shopify, Stripe or PayPal order really pays you — plan fee, third-party fee, international card and currency conversion in one net number.</p>
+          <p style="margin:12px 0 0;font-size:14px;color:var(--accent)">Open the fee calculator →</p>
+        </a>
+        <a class="card" href="./calculator.html" style="color:inherit">
+          <h3 style="margin:0 0 6px;font-size:16px">Break-even ROAS &amp; true margin</h3>
+          <p style="margin:0;font-size:14px;color:var(--ink-soft)">The ad return one order must hit before it makes money, with refunds and fixed fees included.</p>
+          <p style="margin:12px 0 0;font-size:14px;color:var(--accent)">Open the ROAS calculator →</p>
+        </a>
+        <a class="card" href="./labor-calculator.html" style="color:inherit">
+          <h3 style="margin:0 0 6px;font-size:16px">2027 labor cost calculator (KR)</h3>
+          <p style="margin:0;font-size:14px;color:var(--ink-soft)">한국 소상공인용: 2027년 최저임금·국민연금 기준으로 주휴수당, 사업주 4대보험, 퇴직금 충당금까지 더한 월 총 인건비.</p>
+          <p style="margin:12px 0 0;font-size:14px;color:var(--accent)">인건비 계산기 열기 →</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="wrap">
+      <h2>Order the workbook</h2>
+      <p class="sec-sub">Order by email, pay through an invoice, get the files. No checkout account, and no payment details are published on this page.</p>
+      <div class="order-box">
+        <div class="price-row">
+          <span class="price">$19 <small>USD · one-time</small></span>
+          <span class="pill">OpsCraft Profit &amp; ROAS Kit v1 — workbook + quick-start guide</span>
+        </div>
+        <div class="steps">
+          <div class="step"><b>1 · Send the form</b>Your order comes to <a href="mailto:kws001122@gmail.com">kws001122@gmail.com</a> and opens in your own mail app, pre-filled.</div>
+          <div class="step"><b>2 · Get an invoice</b>Choose a PayPal or Payoneer invoice (card or bank). Korean businesses can ask for a tax invoice (세금계산서) or a bank transfer instead.</div>
+          <div class="step"><b>3 · Receive the files</b>After the payment clears, the .xlsx and its quick-start guide are emailed to the same address — usually within a few hours.</div>
+        </div>
+
+        <form id="orderForm" novalidate>
+          <div class="row">
+            <div><label for="o-name">Name or shop</label><input id="o-name" name="name" type="text" placeholder="Your name or store name" autocomplete="name" /></div>
+            <div><label for="o-email">Email for the invoice *</label><input id="o-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required /></div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="o-pay">How you want to pay</label>
+              <select id="o-pay" name="pay">
+                <option>PayPal invoice (card)</option>
+                <option>Payoneer invoice (card / bank)</option>
+                <option>Korean tax invoice (세금계산서) + bank transfer</option>
+                <option>Not sure yet — send me an invoice and I will decide</option>
+              </select>
+            </div>
+            <div><label for="o-country">Country (optional)</label><input id="o-country" name="country" type="text" placeholder="e.g. Korea, US, DE" /></div>
+          </div>
+          <div class="row">
+            <div><label for="o-note">Anything else? (optional)</label><input id="o-note" name="note" type="text" placeholder="Channel you sell on, a question, a tax invoice request…" /></div>
+          </div>
+          <div class="actions">
+            <button class="btn" type="submit">Send order by email</button>
+            <button class="btn ghost" type="button" id="copyBtn">Copy the order text</button>
+            <span class="pill" id="formStatus" role="status"></span>
+          </div>
+        </form>
+        <pre class="preview" id="preview" aria-live="polite"></pre>
+        <p class="note-line">If the button does nothing, email the same details to <a href="mailto:kws001122@gmail.com">kws001122@gmail.com</a>.
+          This page sends nothing by itself: the form only writes an email for you. We never ask for a password, a card number or a verification code by email — the invoice comes from PayPal or Payoneer with its own payment link.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions people ask before buying</h2>
+      <details class="faq" open><summary>Is this the same as the free calculator on this site?</summary><p>The free calculators answer one question at a time. The workbook keeps the whole shop in one file: 21 SKUs, five channels, fixed costs, returns, a monthly dashboard and an ad planner. Same arithmetic, stored and updated as a file.</p></details>
+      <details class="faq"><summary>Does it work in Google Sheets?</summary><p>Yes. Upload the .xlsx to Google Sheets or open it in LibreOffice Calc — the formulas, drop-downs and charts carry over. Excel gives the cleanest formatting.</p></details>
+      <details class="faq"><summary>Do I need to know Excel?</summary><p>No. You type your numbers into the blue cells and read the white ones. The first sheet tells you which is which, and the quick-start guide shows the 60-second setup.</p></details>
+      <details class="faq"><summary>How are the fee rates set?</summary><p>The Channel_Fees sheet ships with late-2026 reference rates for Shopify, Etsy, Amazon and WooCommerce, and you edit them to match your own statements. Every margin row looks its rates up from that sheet, so one edit updates the file.</p></details>
+      <details class="faq"><summary>How is it delivered, and what if something is wrong with the file?</summary><p>By email to the address on your order, after the invoice payment clears. If the file will not open or does not match what is described here, tell us and we will send a corrected copy or refund the purchase.</p></details>
+      <details class="faq"><summary>Is this tax or accounting advice?</summary><p>No. It is a spreadsheet that does arithmetic with the numbers you enter. Tax treatment, VAT/GST rules and platform fee changes are yours to confirm with your accountant and your providers.</p></details>
+    </div>
+  </section>
+
+  <section id="more" style="padding-top:0">
+    <div class="wrap">
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center">
+        <div>
+          <h3 style="margin:0 0 4px;font-size:17px">More Excel kits — 6 in total</h3>
+          <p style="margin:0;font-size:14px;color:var(--ink-soft)">Korean sole-proprietor margin &amp; VAT, freelancer rate &amp; invoice, event budget, local shop cost, 2027 labor cost — same order flow, same invoice.</p>
+        </div>
+        <a class="btn ghost" href="https://kws001122-cpu.github.io/kits/?kit=K2">See the kit store ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <span class="foot-brand">OpsCraft · tools for solo sellers</span>
+      <span>Orders &amp; questions: <a href="mailto:kws001122@gmail.com">kws001122@gmail.com</a></span>
+    </div>
+    <p style="margin:0">Spreadsheet templates and browser calculators for one-person e-commerce shops. The workbook is a calculation tool, not tax, legal or accounting advice; confirm rates and rules with your provider and your accountant.</p>
+
       <div style="margin-top:10px"><a href="https://nologin.tools/badge/kws001122-cpu-github-io-opscraft-toolkit" target="_blank" rel="noopener"><img src="https://nologin.tools/badges/flat.svg" alt="NoLogin Verified" title="Verified by NoLoginTools.org" height="20" style="vertical-align:middle" /></a></div>
       <div class="featured-badges" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center">
         <a href="https://showmebest.ai" target="_blank" rel="noopener"><img src="https://showmebest.ai/badge/feature-badge-white.webp" alt="Featured on ShowMeBestAI" width="104" height="26" /></a>
@@ -194,161 +351,121 @@
         <a href="https://saasbison.com" target="_blank" rel="dofollow"><img src="https://saasbison.com/badge.png" alt="Featured on SaaSBison" width="96" height="26" /></a>
         <a href="https://softwarecomoservicio.com"><img src="https://softwarecomoservicio.com/badge/badge-dark.svg" alt="Featured on Software Como Servicio" width="116" height="26" /></a>
       </div>
-      <div style="margin-top:12px;font-size:11px;line-height:1.7;opacity:.85">Operator: Knot (노트) · Representative: Wonseok Noh · Business Registration No.: 530-11-03426 · Address: 5-9 Dulle 3na-gil, Seongdong-gu, Seoul, Korea · Email: kws001122@gmail.com · Mail-Order Sales Registration Exempt (&lt;50 transactions/year)</div>
-    </footer>
+
+    <p class="foot-legal">
+      Operator: Knot (노트) · Representative: Wonseok Noh · Business Registration No.: 530-11-03426 · Address: 5-9 Dulle 3na-gil, Seongdong-gu, Seoul, Korea · Email: <a href="mailto:kws001122@gmail.com">kws001122@gmail.com</a> · Mail-Order Sales Registration Exempt (&lt;50 transactions/year)
+    </p>
+    <p class="copyright">© 2026 OpsCraft · <a href="https://kws001122-cpu.github.io/">Hub</a> · <a href="https://kws001122-cpu.github.io/kits/">Excel kits</a> · <a href="https://kws001122-cpu.github.io/rateproof/">RateProof</a> · <a href="https://kws001122-cpu.github.io/note-catalog/">Note Catalog</a></p>
   </div>
-  <script>
-    var MAIL = 'kws001122@gmail.com';
-    var WALLET = '0x5Daef5FB175add23676116610235Dd4448CF1157';
-    var PACKAGES = {
-      starter: { name: 'Starter Toolkit', price: 19 },
-      custom: { name: 'Custom Automation', price: 49 },
-      full: { name: 'Full Ops Suite', price: 110 },
-      question: { name: 'Question / Not sure yet', price: 0 }
-    };
+</footer>
 
-    function calc() {
-      const p = Number(document.getElementById('p').value) || 0;
-      const c = Number(document.getElementById('c').value) || 0;
-      const s = Number(document.getElementById('s').value) || 0;
-      const f = (Number(document.getElementById('f').value) || 0) / 100;
-      const fee = p * f;
-      const net = p - c - s - fee;
-      const mr = p ? ((net / p) * 100).toFixed(1) : 0;
-      const roas = net > 0 ? Math.round((p / net) * 100) : 0;
-      document.getElementById('out').textContent =
-        `Fee $${fee.toFixed(2)} → Net Profit $${net.toFixed(2)} (${mr}% margin · Break-even ROAS ${roas}%)`;
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---- live demo ---- */
+  function num(id) { var v = parseFloat(($(id) || {}).value); return isFinite(v) ? v : 0; }
+  function demo() {
+    var price = num('d-price'), cost = num('d-cost'), ship = num('d-ship'),
+        fee = num('d-fee') / 100, ret = num('d-ret') / 100, ads = num('d-ads');
+    var netRev = price * (1 - ret);
+    var fees = netRev * fee;
+    var costs = netRev - fees - cost * 1 - ship - ads; /* conservative: returns keep COGS + outbound ship */
+    var contribution = netRev - fees - cost - ship;   /* before ads */
+    var margin = netRev > 0 ? costs / netRev : 0;
+    var roas = contribution > 0 ? netRev / contribution : 0;
+
+    $('d-net').textContent = money(costs);
+    $('d-net').className = 'v ' + (costs < 0 ? 'bad' : 'good');
+    $('d-margin').textContent = netRev > 0 ? (margin * 100).toFixed(1) + '%' : '—';
+    $('d-margin').className = 'v ' + (margin < 0.15 ? 'bad' : 'good');
+    $('d-roas').textContent = roas > 0 ? roas.toFixed(2) + '×' : 'never';
+    $('d-roas').className = 'v ' + (roas > 5 ? 'bad' : '');
+    var st = $('d-status');
+    if (costs < 0) { st.textContent = 'Losing money'; st.className = 'v bad'; }
+    else if (margin < 0.15) { st.textContent = 'Thin margin'; st.className = 'v'; st.style.color = '#fbbf24'; }
+    else { st.textContent = 'Healthy'; st.className = 'v good'; }
+  }
+  function money(n) {
+    var s = (n < 0 ? '−$' : '$') + Math.abs(n).toFixed(2);
+    return s;
+  }
+  ['d-price','d-cost','d-ship','d-fee','d-ret','d-ads'].forEach(function (id) {
+    var el = $(id);
+    if (el) { el.addEventListener('input', demo); el.addEventListener('change', demo); }
+  });
+  demo();
+
+  /* ---- order form ---- */
+  var TO = 'kws001122@gmail.com';
+  var SUBJECT = 'OpsCraft Profit & ROAS Kit v1 — order request ($19)';
+
+  function lines() {
+    var name = ($('o-name').value || '').trim();
+    var email = ($('o-email').value || '').trim();
+    var pay = $('o-pay').value;
+    var country = ($('o-country').value || '').trim();
+    var note = ($('o-note').value || '').trim();
+    var out = [
+      'Hello OpsCraft,',
+      '',
+      'I would like to order the OpsCraft Profit & ROAS Kit v1.',
+      '',
+      'Product: OpsCraft_Profit_ROAS_Kit_v1.xlsx (workbook + quick-start guide)',
+      'Price: $19 USD',
+      'Name / shop: ' + (name || '-'),
+      'Invoice email: ' + (email || '-'),
+      'Payment method: ' + pay
+    ];
+    if (country) out.push('Country: ' + country);
+    if (note) out.push('Note: ' + note);
+    out.push('', 'Please send the invoice to the email above, and the files after the payment clears.', '', 'Thanks,');
+    out.push(name || '');
+    return out.join('\n');
+  }
+
+  function mailto() {
+    return 'mailto:' + TO + '?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(lines());
+  }
+
+  function refresh() { $('preview').textContent = lines(); }
+
+  ['o-name','o-email','o-pay','o-country','o-note'].forEach(function (id) {
+    var el = $(id);
+    if (el) { el.addEventListener('input', refresh); el.addEventListener('change', refresh); }
+  });
+  refresh();
+
+  $('orderForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = ($('o-email').value || '').trim();
+    if (!email || email.indexOf('@') < 1) {
+      $('formStatus').textContent = 'Add the email that should receive the invoice.';
+      $('o-email').focus();
+      return;
     }
+    $('formStatus').textContent = 'Opening your mail app…';
+    window.location.href = mailto();
+    setTimeout(function () { $('formStatus').textContent = 'If nothing opened, use “Copy the order text”.'; }, 1600);
+  });
 
-    function val(id) { return (document.getElementById(id).value || '').trim(); }
+  $('copyBtn').addEventListener('click', function () {
+    var text = 'To: ' + TO + '\nSubject: ' + SUBJECT + '\n\n' + lines();
+    var done = function () { $('formStatus').textContent = 'Order text copied — paste it into an email to ' + TO + '.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text); });
+    } else { fallback(text); }
+  });
 
-    function payInfo() {
-      const p = val('pay') || 'usdc';
-      if (p === 'paypal') return { key: 'paypal', label: 'PayPal invoice (card)', needTx: false };
-      if (p === 'payoneer') return { key: 'payoneer', label: 'Payoneer invoice (card / bank)', needTx: false };
-      if (p === 'none') return { key: 'none', label: 'Not paid yet — invoice requested', needTx: false };
-      return { key: 'usdc', label: 'USDC / USDT (crypto)', needTx: true };
-    }
-
-    function syncPay() {
-      const info = payInfo();
-      const wrap = document.getElementById('chainWrap');
-      if (wrap) wrap.style.display = info.key === 'usdc' ? '' : 'none';
-      const lab = document.getElementById('txidLabel');
-      if (lab) lab.textContent = info.key === 'usdc'
-        ? 'TXID / transaction hash (or your question)'
-        : 'Your note or question (optional) — the invoice goes to your email';
-    }
-
-    function pick(key) {
-      document.getElementById('pkg').value = key;
-      render();
-      document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      document.getElementById('txid').focus({ preventScroll: true });
-    }
-
-    function buildOrder() {
-      const key = document.getElementById('pkg').value;
-      const pkg = PACKAGES[key] || PACKAGES.starter;
-      const chain = document.getElementById('chain').value;
-      const pay = payInfo();
-      const txid = val('txid');
-      const email = val('email');
-      const paid = pay.key === 'usdc'
-        ? (chain === 'Not paid yet' || key === 'question' ? 'No payment yet' : 'Paid · ' + chain)
-        : (pay.key === 'none' ? 'No payment yet' : 'Invoice requested · ' + pay.label);
-
-      const subject = key === 'question'
-        ? '[OpsCraft] Question about the toolkit'
-        : '[OpsCraft] Order · ' + pkg.name + ' ($' + pkg.price + ') · ' + pay.label + (pay.key === 'usdc' && txid ? ' · ' + shortHash(txid) : '');
-
-      const lines = [
-        'Package: ' + pkg.name + (pkg.price ? ' — $' + pkg.price : ''),
-        'Payment method: ' + pay.label,
-        (pay.key === 'usdc' ? 'Chain: ' + chain : 'Invoice to: ' + (email || '(fill in your email)')),
-        'Status: ' + paid,
-        (pay.key === 'usdc' ? 'TXID: ' + (txid || '(not sent yet)') : 'Note: ' + (txid || '(none)')),
-        'Reply to: ' + (email || '(fill in your email)'),
-        '',
-        'Notes / question:',
-        '(write here)',
-        '',
-        '---',
-        'Sent from the OpsCraft toolkit order form.'
-      ];
-      const body = lines.join(String.fromCharCode(13, 10));
-      const href = 'mailto:' + MAIL
-        + '?subject=' + encodeURIComponent(subject)
-        + '&body=' + encodeURIComponent(body);
-      return { key: key, pkg: pkg, chain: chain, txid: txid, email: email, subject: subject, body: body, href: href };
-    }
-
-    function shortHash(h) { return /^0x[0-9a-fA-F]{16,}$/.test(h) ? h.slice(0, 10) + '…' + h.slice(-6) : h.slice(0, 40); }
-
-    function render() {
-      const o = buildOrder();
-      document.getElementById('preview').textContent = 'To: ' + MAIL + '\nSubject: ' + o.subject + '\n\n' + o.body;
-      document.getElementById('warn').hidden = true;
-    }
-
-    function warn(msg, info) {
-      const w = document.getElementById('warn');
-      w.textContent = msg;
-      w.style.color = info ? '#38bdf8' : '#fbbf24';
-      w.hidden = false;
-    }
-
-    function sendOrder() {
-      const o = buildOrder();
-      const pay = payInfo();
-      if (!o.email) { warn('Add your email so the delivery link and the invoice can reach you.'); document.getElementById('email').focus(); return; }
-      if (pay.key === 'usdc' && !o.txid) { warn('Paste your TXID (or write your question) before sending, or switch to a PayPal / Payoneer invoice.'); document.getElementById('txid').focus(); return; }
-      window.location.href = o.href;
-      warn('Your email app should open with the order filled in — just press send there. If nothing opened, copy the order form and mail it to ' + MAIL + '.', true);
-    }
-
-    function copyOrder() {
-      const o = buildOrder();
-      const text = 'To: ' + MAIL + '\nSubject: ' + o.subject + '\n\n' + o.body;
-      const done = function () {
-        const b = document.getElementById('copyBtn');
-        b.textContent = 'Copied!';
-        setTimeout(function () { b.textContent = 'Copy order form'; }, 1500);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done); });
-      } else {
-        legacyCopy(text, done);
-      }
-    }
-
-    function legacyCopy(text, done) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-1000px';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { warn('Copy blocked by your browser — select the text under "What we receive" and copy it.'); }
-      document.body.removeChild(ta);
-    }
-
-    // Deep link support: ?package=custom&chain=Base
-    (function () {
-      const q = new URLSearchParams(window.location.search);
-      const k = q.get('package');
-      if (k && PACKAGES[k]) document.getElementById('pkg').value = k;
-      const ch = q.get('chain');
-      if (ch) {
-        const sel = document.getElementById('chain');
-        for (let i = 0; i < sel.options.length; i++) if (sel.options[i].value.toLowerCase() === ch.toLowerCase()) sel.selectedIndex = i;
-      }
-    })();
-
-    calc();
-    syncPay();
-    render();
-  </script>
+  function fallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); $('formStatus').textContent = 'Order text copied.'; }
+    catch (err) { $('formStatus').textContent = 'Select the preview text and copy it.'; }
+    document.body.removeChild(ta);
+  }
+})();
+</script>
 </body>
 </html>
