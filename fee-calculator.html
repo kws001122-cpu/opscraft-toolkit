@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Shopify, Stripe &amp; PayPal Fee Calculator — True Net Payout</title>
+<meta name="description" content="See what a Shopify, Stripe or PayPal order really pays you: plan fee, processing, third-party and currency fees in one net number, plus the true effective rate. Free, no signup." />
+<meta name="robots" content="index,follow" />
+<meta name="author" content="OpsCraft" />
+<link rel="canonical" href="https://kws001122-cpu.github.io/opscraft-toolkit/fee-calculator.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="OpsCraft" />
+<meta property="og:title" content="Shopify, Stripe &amp; PayPal Fee Calculator — True Net Payout" />
+<meta property="og:description" content="Plan fee + processing + third-party + FX: the real net payout per order and the effective fee rate. Free, in your browser, nothing stored." />
+<meta property="og:url" content="https://kws001122-cpu.github.io/opscraft-toolkit/fee-calculator.html" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Shopify, Stripe &amp; PayPal Fee Calculator — True Net Payout" />
+<meta name="twitter:description" content="What a $50 order really pays you after Shopify, Stripe, PayPal, international card and currency fees. Free calculator, no signup." />
+<meta name="theme-color" content="#0b1120" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Cpath d='M20 46V18h13a9 9 0 0 1 0 18h-8' stroke='%2338bdf8' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#0b1120;
+    --panel:#111a2c;
+    --panel-2:#0f172a;
+    --line:#26344c;
+    --line-soft:#1e293b;
+    --txt:#f8fafc;
+    --muted:#9fb0c9;
+    --dim:#7b8aa3;
+    --accent:#38bdf8;
+    --accent-ink:#062033;
+    --good:#34d399;
+    --warn:#fbbf24;
+    --bad:#f87171;
+    --radius:14px;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 520px at 8% -10%, rgba(56,189,248,.14), transparent 60%),
+      radial-gradient(760px 420px at 96% 0%, rgba(52,211,153,.07), transparent 60%),
+      var(--bg);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent)}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  header.site{position:sticky;top:0;z-index:30;background:rgba(11,17,32,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+  header.site .wrap{display:flex;align-items:center;gap:14px;height:60px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--txt);text-decoration:none}
+  .brand:hover{text-decoration:none}
+  .brand svg{display:block;flex:none}
+  nav.top{margin-left:auto;display:flex;gap:18px;font-size:14px}
+  nav.top a{color:var(--muted);text-decoration:none}
+  nav.top a:hover{color:var(--txt)}
+  @media (max-width:720px){nav.top{display:none}}
+
+  .hero{padding:40px 0 8px}
+  h1{font-size:clamp(26px,4.4vw,38px);line-height:1.18;letter-spacing:-.02em;margin:0 0 12px}
+  .lede{color:var(--muted);font-size:17px;max-width:62ch;margin:0}
+  .stamp{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--dim)}
+  .stamp li{border:1px solid var(--line-soft);border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.02)}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;margin:26px 0 8px;align-items:start}
+  @media (max-width:940px){.layout{grid-template-columns:1fr}}
+
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:20px}
+  .card h2{font-size:18px;margin:0 0 14px;letter-spacing:-.01em}
+  .card h3{font-size:14px;margin:20px 0 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+
+  .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px}
+  .field{display:block;min-width:0}
+  .field span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+  input[type=number],input[type=text],select{
+    width:100%;padding:10px 11px;border-radius:9px;border:1px solid #33425c;
+    background:var(--panel-2);color:var(--txt);font:inherit;font-size:15px;
+  }
+  input[type=number]{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  select{appearance:none;-webkit-appearance:none;padding-right:32px;
+    background-image:linear-gradient(45deg,transparent 50%,#8fa1bd 50%),linear-gradient(135deg,#8fa1bd 50%,transparent 50%);
+    background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .check{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--muted);margin-top:12px}
+  .check input{margin:3px 0 0}
+  .hint{font-size:12.5px;color:var(--dim);margin:10px 0 0}
+  .only-custom{display:none}
+  body.use-custom .only-custom{display:block}
+  body.processor-custom .only-proc-custom{display:block}
+  .only-proc-custom{display:none}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .presets button{font:inherit;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:999px;
+    border:1px solid #33425c;background:rgba(255,255,255,.03);color:#cddaee;cursor:pointer}
+  .presets button:hover{border-color:var(--accent);color:#fff}
+  .presets span{font-size:12.5px;color:var(--dim);align-self:center;margin-right:2px}
+
+  .results{position:sticky;top:76px}
+  @media (max-width:940px){.results{position:static}}
+  .big{background:var(--panel-2);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  .big .label{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+  .big .value{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(25px,5.6vw,30px);font-weight:700;letter-spacing:-.02em;margin-top:2px;color:var(--accent)}
+  .big .note{font-size:12.5px;color:var(--dim);margin-top:4px}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .duo .big{margin-bottom:12px}
+  .duo .big .value{font-size:clamp(18px,4.4vw,21px)}
+  @media (max-width:420px){.duo{grid-template-columns:1fr}}
+  .neg{color:var(--bad)}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:8px 0;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
+  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);font-weight:600}
+  td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.total td{border-bottom:none;font-weight:700;padding-top:11px}
+  tr.total td.n{color:var(--accent)}
+  caption{caption-side:bottom;text-align:left;font-size:12.5px;color:var(--dim);padding-top:10px}
+  .best{color:var(--good);font-weight:700}
+  .how{font-size:12px;color:var(--dim);display:block;margin-top:2px;font-family:inherit}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:600;padding:10px 16px;border-radius:10px;border:1px solid transparent;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+  .btn:hover{filter:brightness(1.06)}
+  .btn.ghost{background:transparent;border-color:#3a4a66;color:var(--txt)}
+  .btn.ghost:hover{background:rgba(255,255,255,.04)}
+  .row-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  #copyState{font-size:12.5px;color:var(--good)}
+
+  section.prose{margin:34px 0 0}
+  section.prose h2{font-size:22px;letter-spacing:-.01em;margin:0 0 10px}
+  section.prose h3{font-size:16px;margin:18px 0 6px}
+  section.prose p{color:#c8d3e4;margin:0 0 10px;max-width:74ch}
+  section.prose ul{color:#c8d3e4;margin:0 0 12px;padding-left:20px}
+  section.prose li{margin:4px 0}
+  code{background:#0e1626;border:1px solid var(--line-soft);border-radius:6px;padding:1px 6px;font-family:var(--mono);font-size:12.5px;color:#a5f3fc;word-break:break-word}
+  .formula{background:var(--panel-2);border:1px solid var(--line-soft);border-radius:10px;padding:14px 16px;font-family:var(--mono);font-size:13px;color:#cbd5e1;overflow-x:auto;white-space:pre;margin:10px 0 6px}
+  .examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:12px}
+  .example{background:var(--panel);border:1px solid var(--line-soft);border-radius:12px;padding:16px}
+  .example h3{margin:0 0 4px;font-size:14px;color:var(--txt);text-transform:none;letter-spacing:0}
+  .example .tag{font-size:12px;color:var(--dim)}
+  .example ul{list-style:none;padding:0;margin:10px 0 0;font-size:13px;color:var(--muted)}
+  .example li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line-soft);padding:4px 0}
+  .example li b{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--txt);font-weight:600}
+  .example .sum{margin-top:8px;font-family:var(--mono);font-size:20px;font-weight:700;color:var(--accent)}
+
+  details.faq{border-top:1px solid var(--line-soft);padding:14px 0}
+  details.faq summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";color:var(--dim)}
+  details.faq[open] summary::after{content:"–"}
+  details.faq p{margin:9px 0 0;color:#c0cbdc;font-size:14px;max-width:74ch}
+
+  .cta{margin:40px 0 0;border:1px solid #1e4f6b;border-radius:16px;padding:24px;background:linear-gradient(140deg,rgba(56,189,248,.12),rgba(52,211,153,.05)),var(--panel)}
+  .cta h2{margin:0 0 8px;font-size:21px;letter-spacing:-.01em}
+  .cta p{color:#cfdcee;margin:0 0 14px;max-width:70ch}
+  .cta .price{font-family:var(--mono);color:var(--txt);font-weight:700}
+  .cta .tiers{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px;padding:0;list-style:none;font-size:13px}
+  .cta .tiers li{border:1px solid #2b4d64;border-radius:8px;padding:6px 10px;color:#dbe7f5;background:rgba(11,17,32,.5)}
+  footer.site{margin:44px 0 24px;border-top:1px solid var(--line-soft);padding-top:18px;font-size:12.5px;color:var(--dim)}
+  footer.site p{margin:0 0 6px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "name":"E-commerce Platform & Payment Fee Calculator",
+      "url":"https://kws001122-cpu.github.io/opscraft-toolkit/fee-calculator.html",
+      "applicationCategory":"FinanceApplication",
+      "operatingSystem":"Any (runs in the browser)",
+      "browserRequirements":"Requires JavaScript",
+      "description":"Calculates the real net payout and effective fee rate on an e-commerce order for Shopify Basic, Grow and Advanced, Shopify Payments, Stripe and PayPal, including international card surcharges, currency conversion and Shopify third-party transaction fees.",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "publisher":{"@type":"Organization","name":"OpsCraft","email":"kws001122@gmail.com"},
+      "isAccessibleForFree":true
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"Does Shopify charge a fee when I use Stripe or PayPal instead of Shopify Payments?","acceptedAnswer":{"@type":"Answer","text":"Yes. Shopify adds a third-party transaction fee on each order paid through an external provider: 2% on Basic, 1% on Grow and 0.6% on Advanced, on top of what Stripe or PayPal charges you. With Shopify Payments active, orders processed by Shopify Payments, Shop Pay and PayPal Wallet are not charged that fee."}},
+        {"@type":"Question","name":"Why is my effective fee rate higher than 2.9%?","acceptedAnswer":{"@type":"Answer","text":"The advertised rate is only the domestic card rate. International cards add 1% at Shopify Payments or 1.5% at Stripe and PayPal, currency conversion adds 1% to 4%, the fixed fee per order weighs more on small orders, and your Shopify subscription is a real cost per order when spread over monthly volume. The calculator adds all of those into one percentage."}},
+        {"@type":"Question","name":"Are payment fees charged on shipping and sales tax?","acceptedAnswer":{"@type":"Answer","text":"Yes, at the major providers the percentage and fixed fee apply to the full order total, including shipping and the sales tax you collect. That tax is not your revenue, so paying a fee on it lowers what you keep. Enter shipping and tax in the calculator to see the effect."}},
+        {"@type":"Question","name":"Is the Shopify plan fee a per-order cost?","acceptedAnswer":{"@type":"Answer","text":"It is billed monthly, not per order, but it is still a cost of selling: dividing it by the orders you process in a month gives the amount each order has to carry. At 100 orders a month, a $39 Basic plan is 39 cents per order; at 20 orders it is $1.95."}},
+        {"@type":"Question","name":"Which is cheaper: Shopify Payments, Stripe or PayPal?","acceptedAnswer":{"@type":"Answer","text":"On published US list rates, Shopify Payments is the cheapest inside a Shopify store because it avoids the third-party transaction fee. Stripe direct (no platform) has no monthly fee, so at low volume it can beat a Shopify plan; PayPal Checkout is the most expensive of the three per order, mostly for its higher percentage and 49 cent fixed fee."}},
+        {"@type":"Question","name":"Do the rates in this calculator stay up to date?","acceptedAnswer":{"@type":"Answer","text":"The defaults are US list rates checked on 16 December 2026 and every field is editable, so when a provider changes its schedule you can type the new numbers and get the right answer immediately. Always confirm against the provider's own fee page before you commit to a price."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="https://kws001122-cpu.github.io/opscraft-toolkit/" aria-label="OpsCraft home">
+      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1120" stroke="#26344c"/><path d="M20 46V18h13a9 9 0 0 1 0 18h-8" stroke="#38bdf8" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+      OpsCraft
+    </a>
+    <nav class="top" aria-label="Site">
+      <a href="https://kws001122-cpu.github.io/opscraft-toolkit/">Toolkit</a>
+      <a href="https://kws001122-cpu.github.io/opscraft-toolkit/calculator.html">Break-even ROAS</a>
+      <a href="https://kws001122-cpu.github.io/opscraft-toolkit/#order">Get the toolkit</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>E-commerce Platform &amp; Payment Fee Calculator</h1>
+    <p class="lede">Shopify Basic, Grow or Advanced, paid through Shopify Payments, Stripe or PayPal, with international cards and currency conversion. This page turns every fee into one honest number: what actually lands in your account, and the real rate you are paying.</p>
+    <ul class="stamp">
+      <li>US list rates checked 16 Dec 2026</li>
+      <li>Every field editable</li>
+      <li>Runs in your browser · nothing typed is stored or sent</li>
+    </ul>
+  </div>
+
+  <div class="layout">
+    <form class="card" id="form" autocomplete="off" aria-labelledby="inputTitle">
+      <h2 id="inputTitle">Your order</h2>
+      <div class="presets" role="group" aria-label="Quick presets">
+        <span>Start from:</span>
+        <button type="button" id="presetUs">US store, domestic cards</button>
+        <button type="button" id="presetAbroad">Selling abroad on Shopify</button>
+        <button type="button" id="presetStripe">Stripe direct, no platform</button>
+        <button type="button" id="presetPaypal">PayPal checkout from abroad</button>
+      </div>
+      <div class="fields">
+        <label class="field"><span>Item price (USD)</span><input id="price" type="number" inputmode="decimal" min="0" step="0.01" value="50" /></label>
+        <label class="field"><span>Units per order</span><input id="units" type="number" inputmode="numeric" min="1" step="1" value="1" /></label>
+        <label class="field"><span>Shipping charged to buyer</span><input id="ship" type="number" inputmode="decimal" min="0" step="0.01" value="0" /></label>
+        <label class="field"><span>Sales tax collected (remitted, not yours)</span><input id="tax" type="number" inputmode="decimal" min="0" step="0.01" value="0" /></label>
+        <label class="field"><span>Orders per month</span><input id="orders" type="number" inputmode="numeric" min="0" step="1" value="100" /></label>
+      </div>
+
+      <h3>Platform</h3>
+      <div class="fields">
+        <label class="field"><span>Plan</span>
+          <select id="plan">
+            <option value="basic" selected>Shopify Basic — $39/mo</option>
+            <option value="grow">Shopify Grow — $105/mo</option>
+            <option value="advanced">Shopify Advanced — $399/mo</option>
+            <option value="none">No platform (own site, Stripe or PayPal only)</option>
+            <option value="custom">Other platform (enter its fee)</option>
+          </select>
+        </label>
+        <label class="field"><span>Payment provider</span>
+          <select id="processor">
+            <option value="shopify" selected>Shopify Payments</option>
+            <option value="stripe">Stripe</option>
+            <option value="paypal_checkout">PayPal Checkout</option>
+            <option value="paypal_cards">PayPal card fields</option>
+            <option value="custom">Custom rates</option>
+          </select>
+        </label>
+        <label class="field"><span>Card origin</span>
+          <select id="intl">
+            <option value="domestic" selected>Domestic card</option>
+            <option value="international">International card</option>
+          </select>
+        </label>
+        <label class="field"><span>Currency conversion</span>
+          <select id="conv">
+            <option value="0" selected>None — buyer pays in your currency</option>
+            <option value="1">1% — Stripe FX / currency conversion</option>
+            <option value="1.5">1.5% — Shopify Payments, US store</option>
+            <option value="2">2% — Shopify Payments outside the US / Stripe Adaptive Pricing</option>
+            <option value="3">3% — PayPal Wallet via Shopify, or PayPal other conversions</option>
+            <option value="4">4% — PayPal, goods and services</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint" id="fallbackNote" hidden>Shopify Payments needs a Shopify plan above, so this uses Stripe's published rate instead.</p>
+      <div class="fields only-custom" style="margin-top:12px">
+        <label class="field"><span>Platform fee per month (USD)</span><input id="planMonthly" type="number" inputmode="decimal" min="0" step="0.01" value="0" /></label>
+        <label class="field"><span>Platform third-party fee (%)</span><input id="planTpr" type="number" inputmode="decimal" min="0" step="0.1" value="0" /></label>
+      </div>
+      <div class="fields only-proc-custom" style="margin-top:12px">
+        <label class="field"><span>Processing rate (%)</span><input id="cPct" type="number" inputmode="decimal" min="0" step="0.01" value="2.9" /></label>
+        <label class="field"><span>Fixed fee per order (USD)</span><input id="cFixed" type="number" inputmode="decimal" min="0" step="0.01" value="0.30" /></label>
+        <label class="field"><span>International card surcharge (%)</span><input id="cIntl" type="number" inputmode="decimal" min="0" step="0.1" value="1.5" /></label>
+      </div>
+      <label class="check"><input id="yearly" type="checkbox" /> I pay the plan yearly (effective monthly price: $29 / $89 / $359)</label>
+
+      <h3>Your costs (optional)</h3>
+      <div class="fields">
+        <label class="field"><span>Product cost per unit</span><input id="cogs" type="number" inputmode="decimal" min="0" step="0.01" value="0" /></label>
+        <label class="field"><span>Fulfilment per order</span><input id="fulfil" type="number" inputmode="decimal" min="0" step="0.01" value="0" /></label>
+        <label class="field"><span>Net payout you want per order</span><input id="targetNet" type="number" inputmode="decimal" min="0" step="0.01" value="25" /></label>
+      </div>
+      <p class="hint">Tip: leave tax at 0 if you do not collect it. Payment fees still apply to shipping and tax, which is why entering them here changes your answer.</p>
+      <div class="row-actions">
+        <button type="button" class="btn ghost" id="copyBtn">Copy this result</button>
+        <span id="copyState" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section class="card results" aria-labelledby="resultTitle">
+      <h2 id="resultTitle">What you keep</h2>
+      <div aria-live="polite">
+        <div class="big">
+          <div class="label">Net payout per order</div>
+          <div class="value" id="netOut">—</div>
+          <div class="note" id="netNote">—</div>
+        </div>
+        <div class="duo">
+          <div class="big">
+            <div class="label">Effective fee rate</div>
+            <div class="value" id="rateOut">—</div>
+            <div class="note">of product + shipping revenue</div>
+          </div>
+          <div class="big">
+            <div class="label" id="profitLabel">Net profit per order</div>
+            <div class="value" id="profitOut">—</div>
+            <div class="note" id="profitNote">after product and fulfilment cost</div>
+          </div>
+        </div>
+        <div class="big">
+          <div class="label">Price needed to net <span id="targetOut">$25.00</span></div>
+          <div class="value" id="priceOut">—</div>
+          <div class="note" id="priceNote">per unit, at the fees and costs above</div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:22px">Fee breakdown</h3>
+      <table id="feeTable">
+        <caption>One order, line by line — each row shows the rate it was charged at.</caption>
+        <thead><tr><th scope="col">Line</th><th scope="col" class="n">Amount</th></tr></thead>
+        <tbody id="feeBody">
+          <tr><td colspan="2">—</td></tr>
+        </tbody>
+      </table>
+      <p class="hint" id="feeHint"></p>
+
+      <h3>Monthly at <span id="orderCountOut">100</span> orders</h3>
+      <table>
+        <caption>Product and shipping revenue only; sales tax is not counted as revenue.</caption>
+        <tbody>
+          <tr><td>Revenue (product + shipping)</td><td class="n" id="mRev">—</td></tr>
+          <tr><td>Fees, including the plan</td><td class="n neg" id="mFees">—</td></tr>
+          <tr class="total"><td>Landed in your account</td><td class="n" id="mNet">—</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="prose" aria-labelledby="compareTitle">
+    <h2 id="compareTitle">The same order through every checkout</h2>
+    <p>One order, the same fees, six ways to take the money. The fixed fee and the monthly plan both move with order size, so the winner depends on your volume — not on the headline rate alone. This compares payments only: a Shopify plan also buys the storefront, checkout, tax handling and fraud tooling, and Shopify Payments carries the same 2.9% + 30¢ as Stripe direct — so a plan never wins on transaction fees alone. You are paying for the store, not for the rate.</p>
+    <table>
+      <caption>Calculated with your order and volume. "Effective" is total fees divided by product + shipping revenue.</caption>
+      <thead><tr><th scope="col">Setup</th><th scope="col" class="n">Fees per order</th><th scope="col" class="n">Effective</th><th scope="col" class="n">Net per order</th></tr></thead>
+      <tbody id="compareBody"><tr><td colspan="4">—</td></tr></tbody>
+    </table>
+    <p class="hint" id="compareNote"></p>
+  </section>
+
+  <section class="prose" aria-labelledby="mathTitle">
+    <h2 id="mathTitle">How this is calculated</h2>
+    <p>No black box. Every number on this page comes from these four lines, in this order.</p>
+    <div class="formula">basis        = item price × units + shipping + sales tax
+processing   = basis × (card rate + international surcharge + conversion) + fixed fee
+third-party  = basis × Shopify third-party fee      (only when a plan is used with Stripe/PayPal)
+plan share   = plan price per month ÷ orders per month
+net payout   = item price × units + shipping − (processing + third-party + plan share)</div>
+    <p>To work backwards, the calculator holds shipping and tax still, adds your product and fulfilment cost, and solves the same four lines for the item price — that is the "price needed to net" figure.</p>
+    <p>The percentage fees are charged on the full order total, including shipping and the sales tax you collect. The tax itself is not your money: it passes through you, so it never appears in the net payout, but the fee charged on it does.</p>
+    <p>When you use a Shopify plan together with a provider other than Shopify Payments, Shopify adds its third-party transaction fee — 2% on Basic, 1% on Grow, 0.6% on Advanced — and that is already in the third-party line above. With Shopify Payments active, the orders it processes, Shop Pay and PayPal Wallet are exempt from it.</p>
+
+    <h3>Worked examples</h3>
+    <div class="examples">
+      <div class="example">
+        <h3>A $50 domestic order on Basic</h3>
+        <p class="tag">Shopify Basic + Shopify Payments · 100 orders/month · no tax</p>
+        <ul>
+          <li><span>Processing 2.9% + 30¢</span><b>$1.75</b></li>
+          <li><span>Third-party fee</span><b>$0.00</b></li>
+          <li><span>Plan share 39 ÷ 100</span><b>$0.39</b></li>
+          <li><span>Net payout</span><b>$47.86</b></li>
+        </ul>
+        <div class="sum">4.28% effective</div>
+      </div>
+      <div class="example">
+        <h3>A $50 order from abroad, via Stripe on Basic</h3>
+        <p class="tag">International card · 1.5% conversion · 100 orders/month</p>
+        <ul>
+          <li><span>Processing 2.9 + 1.5 + 1.5 = 5.9%</span><b>$2.95</b></li>
+          <li><span>Fixed fee</span><b>$0.30</b></li>
+          <li><span>Third-party fee 2% (Stripe on Basic)</span><b>$1.00</b></li>
+          <li><span>Plan share</span><b>$0.39</b></li>
+          <li><span>Net payout</span><b>$45.36</b></li>
+        </ul>
+        <div class="sum">9.28% effective</div>
+      </div>
+      <div class="example">
+        <h3>The same order on PayPal, no platform</h3>
+        <p class="tag">PayPal Checkout · international card · 1.5% conversion</p>
+        <ul>
+          <li><span>Processing 3.49 + 1.5 + 1.5 = 6.49%</span><b>$3.25</b></li>
+          <li><span>Fixed fee</span><b>$0.49</b></li>
+          <li><span>Plan share</span><b>$0.00</b></li>
+          <li><span>Net payout</span><b>$46.27</b></li>
+        </ul>
+        <div class="sum">7.47% effective</div>
+      </div>
+    </div>
+
+    <h3>What this calculator does not include</h3>
+    <ul>
+      <li>Chargebacks and disputes (typically $15–$20 per case on top of the reversed amount).</li>
+      <li>Apps, themes and add-on subscriptions of your store.</li>
+      <li>Shopify Payments premium card rates (3.5% + 30¢ on Basic) and in-person POS rates.</li>
+      <li>Store-credit and gift-card third-party fees for stores created on or after 12 May 2025.</li>
+      <li>Tax and bookkeeping treatment of the fees themselves — they are business expenses, but that is a separate calculation.</li>
+    </ul>
+
+    <h3>Where the rates come from</h3>
+    <p>Currency conversion is not a single global number: Shopify Payments charges 1.5% for a US store and 2% elsewhere (<a href="https://help.shopify.com/en/manual/international/pricing/fees" rel="nofollow noopener" target="_blank">Shopify international fees</a>), Stripe adds 1% on top of its own conversion, and PayPal's spread runs 3–4%. Pick the one that applies to you.</p>
+    <p>Plan prices and card rates: <a href="https://www.shopify.com/pricing" rel="nofollow noopener" target="_blank">shopify.com/pricing</a>. Processing rates and surcharges: <a href="https://stripe.com/payments/pricing" rel="nofollow noopener" target="_blank">stripe.com/payments/pricing</a> and the <a href="https://www.paypal.com/us/business/paypal-business-fees" rel="nofollow noopener" target="_blank">PayPal US merchant fee schedule</a>. Defaults reflect the US schedule as published on 16 December 2026. Rates change, regions differ, and negotiated pricing exists — edit any field and the answer follows.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Questions sellers ask</h2>
+    <details class="faq" open>
+      <summary>Does Shopify charge a fee when I use Stripe or PayPal instead of Shopify Payments?</summary>
+      <p>Yes. Shopify adds a third-party transaction fee on each order paid through an external provider: 2% on Basic, 1% on Grow, 0.6% on Advanced. It is separate from, and on top of, what Stripe or PayPal charges. With Shopify Payments active, orders processed by Shopify Payments, Shop Pay and PayPal Wallet are not charged it.</p>
+    </details>
+    <details class="faq">
+      <summary>Why is my effective fee rate higher than 2.9%?</summary>
+      <p>The advertised rate is only the domestic card rate. International cards add 1% at Shopify Payments or 1.5% at Stripe and PayPal; currency conversion adds 1% to 4%; the fixed fee per order weighs more on small orders; and your Shopify subscription is a real cost per order once spread over monthly volume. Add them and a 2.9% headline becomes 4.3%–9% on the same product.</p>
+    </details>
+    <details class="faq">
+      <summary>Are payment fees charged on shipping and sales tax?</summary>
+      <p>Yes, at the major providers the percentage and the fixed fee apply to the full order total, including shipping and the sales tax you collect. That tax is not revenue, so paying a fee on it lowers what you keep. Enter both in the calculator to see the difference.</p>
+    </details>
+    <details class="faq">
+      <summary>Is the Shopify plan fee a per-order cost?</summary>
+      <p>It is billed monthly, not per order, but it is still a cost of selling: divide it by the orders you process in a month and each order has to carry that amount. At 100 orders a month, a $39 Basic plan is 39 cents per order; at 20 orders it is $1.95.</p>
+    </details>
+    <details class="faq">
+      <summary>Which is cheaper: Shopify Payments, Stripe or PayPal?</summary>
+      <p>On published US list rates, Shopify Payments is cheapest inside a Shopify store because it avoids the third-party transaction fee. Stripe direct, with no platform, has no monthly fee, so at low volume it can beat paying for a Shopify plan. PayPal Checkout is the most expensive of the three per order, mostly for its higher percentage and 49 cent fixed fee.</p>
+    </details>
+    <details class="faq">
+      <summary>Do the rates stay up to date?</summary>
+      <p>The defaults are US list rates checked on 16 December 2026, and every field is editable. When a provider changes its schedule, type the new number and the answer is right again. Confirm against the provider's own fee page before you commit to a price.</p>
+    </details>
+  </section>
+
+  <section class="cta" aria-labelledby="ctaTitle">
+    <h2 id="ctaTitle">This page prices one order. The month is where the money leaks.</h2>
+    <p>Fees are a single line. The OpsCraft Toolkit handles the rest of a solo store: the break-even ROAS sheet, a cash-flow forecast for the gap between today's ad spend and next week's payout, and the tax set-aside so a good month does not become a bad quarter. Spreadsheets and scripts, delivered as files you keep.</p>
+    <ul class="tiers">
+      <li>Starter Toolkit — <span class="price">$19 USDC</span></li>
+      <li>Custom Automation — <span class="price">$49 USDC</span></li>
+      <li>Full Ops Suite — <span class="price">$110 USDC</span></li>
+    </ul>
+    <a class="btn" href="https://kws001122-cpu.github.io/opscraft-toolkit/#order">See what is inside the toolkit →</a>
+    <p style="margin-top:12px;font-size:13px;color:#9fb0c9">Also free: the <a href="https://kws001122-cpu.github.io/opscraft-toolkit/calculator.html">break-even ROAS and true margin calculator</a>.</p>
+  </section>
+
+  <footer class="site">
+    <p><strong>OpsCraft</strong> · free tools for solo sellers. Questions: <a href="mailto:kws001122@gmail.com">kws001122@gmail.com</a></p>
+    <p>No cookies, no analytics, no account. Nothing you type here is stored or transmitted — the calculation runs in your browser. Estimates only; confirm rates with your provider.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var PLANS = {
+    basic:    { label: "Shopify Basic",    monthly: 39,  yearly: 29,  pct: 2.9, fixed: 0.30, tpr: 2.0 },
+    grow:     { label: "Shopify Grow",     monthly: 105, yearly: 89,  pct: 2.7, fixed: 0.30, tpr: 1.0 },
+    advanced: { label: "Shopify Advanced", monthly: 399, yearly: 359, pct: 2.5, fixed: 0.30, tpr: 0.6 },
+    none:     { label: "No platform",      monthly: 0,   yearly: 0,   pct: 0,   fixed: 0,    tpr: 0 },
+    custom:   { label: "Other platform",   monthly: 0,   yearly: 0,   pct: 0,   fixed: 0,    tpr: 0 }
+  };
+
+  var PROCESSORS = {
+    shopify:         { label: "Shopify Payments", intl: 1.0 },
+    stripe:          { label: "Stripe",           pct: 2.9,  fixed: 0.30, intl: 1.5 },
+    paypal_checkout: { label: "PayPal Checkout",  pct: 3.49, fixed: 0.49, intl: 1.5 },
+    paypal_cards:    { label: "PayPal card fields", pct: 2.99, fixed: 0.49, intl: 1.5 },
+    custom:          { label: "Custom",           intl: 0 }
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function val(id) { return $(id).value; }
+
+  function money(n) {
+    var neg = n < 0;
+    var s = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "-$" : "$") + s;
+  }
+  function pct(n) { return n.toFixed(2) + "%"; }
+
+  function readInputs() {
+    return {
+      price: Math.max(0, num("price")),
+      units: Math.max(0, Math.round(num("units"))),
+      ship: Math.max(0, num("ship")),
+      tax: Math.max(0, num("tax")),
+      orders: Math.max(0, Math.round(num("orders"))),
+      planKey: val("plan"),
+      procKey: val("processor"),
+      intl: val("intl") === "international",
+      conv: Math.max(0, num("conv")),
+      yearly: $("yearly").checked,
+      planMonthly: Math.max(0, num("planMonthly")),
+      planTpr: Math.max(0, num("planTpr")),
+      cPct: Math.max(0, num("cPct")),
+      cFixed: Math.max(0, num("cFixed")),
+      cIntl: Math.max(0, num("cIntl")),
+      cogs: Math.max(0, num("cogs")),
+      fulfil: Math.max(0, num("fulfil")),
+      targetNet: Math.max(0, num("targetNet"))
+    };
+  }
+
+  // Pure model: every number the page shows comes from here.
+  function model(i, planKey, procKey) {
+    planKey = planKey || i.planKey;
+    procKey = procKey || i.procKey;
+    var plan = PLANS[planKey];
+    var proc = PROCESSORS[procKey];
+    var isShopifyPlan = planKey === "basic" || planKey === "grow" || planKey === "advanced";
+
+    // Shopify Payments needs a Shopify plan; without one, fall back to Stripe's schedule.
+    if (procKey === "shopify" && !isShopifyPlan) { procKey = "stripe"; proc = PROCESSORS.stripe; }
+
+    var pct, fixed;
+    if (procKey === "shopify") { pct = plan.pct; fixed = plan.fixed; }
+    else if (procKey === "custom") { pct = i.cPct; fixed = i.cFixed; }
+    else { pct = proc.pct; fixed = proc.fixed; }
+
+    var intlPct = i.intl ? (procKey === "shopify" ? 1.0 : (proc.intl || 0)) : 0;
+    if (i.intl && procKey === "custom") { intlPct = i.cIntl; }
+    var convPct = i.conv;
+    var tpr = 0;
+    if (procKey !== "shopify") {
+      if (isShopifyPlan) { tpr = plan.tpr; }
+      else if (planKey === "custom") { tpr = i.planTpr; }
+    }
+
+    var monthly = 0;
+    if (isShopifyPlan) { monthly = i.yearly ? plan.yearly : plan.monthly; }
+    else if (planKey === "custom") { monthly = i.planMonthly; }
+
+    var ordersPerMonth = i.orders > 0 ? i.orders : 1;
+    var goods = i.price * i.units + i.ship;
+    var basis = goods + i.tax;
+    var pctTotal = pct + intlPct + convPct;
+
+    var processingPct = basis * pctTotal / 100;
+    var processingFixed = fixed;
+    var thirdParty = basis * tpr / 100;
+    var planShare = monthly / ordersPerMonth;
+    var totalFees = processingPct + processingFixed + thirdParty + planShare;
+
+    var net = goods - totalFees;
+    var effRate = goods > 0 ? totalFees / goods * 100 : 0;
+    var effRateBasis = basis > 0 ? totalFees / basis * 100 : 0;
+
+    var cogsTotal = i.cogs * i.units + i.fulfil;
+    var profit = net - cogsTotal;
+
+    // Price per unit needed to leave exactly `targetNet` after fees (shipping, tax, costs held constant).
+    var r = pctTotal / 100 + tpr / 100;
+    var need = i.targetNet + r * (i.ship + i.tax) + fixed + planShare - i.ship + cogsTotal;
+    var priceForTarget = r < 1 ? Math.max(0, need / ((1 - r) * (i.units > 0 ? i.units : 1))) : 0;
+
+    return {
+      planKey: planKey, procKey: procKey,
+      planLabel: plan.label, procLabel: proc.label,
+      pct: pct, intlPct: intlPct, convPct: convPct, pctTotal: pctTotal, fixed: fixed, tpr: tpr, monthly: monthly,
+      ordersPerMonth: ordersPerMonth,
+      goods: goods, basis: basis,
+      processingPct: processingPct, processingFixed: processingFixed,
+      thirdParty: thirdParty, planShare: planShare, totalFees: totalFees,
+      net: net, effRate: effRate, effRateBasis: effRateBasis,
+      cogsTotal: cogsTotal, profit: profit,
+      priceForTarget: priceForTarget
+    };
+  }
+
+  function rows(m) {
+    var out = [];
+    out.push({
+      label: m.procLabel + (m.procKey === "shopify" ? " · " + m.planLabel : ""),
+      how: "Processing " + pct(m.pctTotal) + " + " + money(m.fixed) + (m.tpr ? " · third-party " + m.tpr + "%" : "") + " · plan " + money(m.planShare),
+      amount: m.processingPct + m.processingFixed
+    });
+    if (m.tpr > 0) {
+      out.push({ label: "Shopify third-party transaction fee", how: m.tpr + "% of " + money(m.basis), amount: m.thirdParty });
+    }
+    out.push({ label: "Plan share per order", how: money(m.monthly) + " per month ÷ " + m.ordersPerMonth + " orders", amount: m.planShare });
+    return out;
+  }
+
+  function render() {
+    var i = readInputs();
+    document.body.classList.toggle("use-custom", i.planKey === "custom");
+    document.body.classList.toggle("processor-custom", i.procKey === "custom");
+
+    var m = model(i);
+
+    var needsPlan = i.procKey === "shopify" && ["basic", "grow", "advanced"].indexOf(i.planKey) < 0;
+    $("fallbackNote").hidden = !needsPlan;
+
+    $("netOut").textContent = money(m.net);
+    $("netNote").textContent = "on " + money(m.basis) + " charged, " + money(m.totalFees) + " paid in fees";
+    $("netOut").classList.toggle("neg", m.net < 0);
+
+    $("rateOut").textContent = pct(m.effRate);
+    $("rateOut").classList.toggle("neg", m.effRate > 12);
+
+    $("profitOut").textContent = money(m.profit);
+    $("profitOut").classList.toggle("neg", m.profit < 0);
+    $("profitLabel").textContent = (i.cogs > 0 || i.fulfil > 0) ? "Net profit per order" : "Profit before product cost";
+    $("profitNote").textContent = (i.cogs > 0 || i.fulfil > 0)
+      ? "after " + money(m.cogsTotal) + " of product and fulfilment cost"
+      : "add product and fulfilment cost to see real profit";
+
+    $("targetOut").textContent = money(i.targetNet);
+    $("priceOut").textContent = money(m.priceForTarget);
+    $("priceNote").textContent = "per unit, selling " + (i.units > 0 ? i.units : 1) + " at a time, after " + pct(m.effRate) + " of fees" +
+      (m.cogsTotal > 0 ? " and " + money(m.cogsTotal) + " of product and fulfilment cost" : "");
+
+    var body = $("feeBody");
+    body.textContent = "";
+    var list = rows(m);
+    list.forEach(function (r) {
+      var tr = document.createElement("tr");
+      var td1 = document.createElement("td");
+      td1.textContent = r.label;
+      var small = document.createElement("span");
+      small.className = "how";
+      small.textContent = r.how;
+      td1.appendChild(small);
+      var td2 = document.createElement("td");
+      td2.className = "n";
+      td2.textContent = "-" + money(r.amount);
+      tr.appendChild(td1); tr.appendChild(td2);
+      body.appendChild(tr);
+    });
+    var trT = document.createElement("tr");
+    trT.className = "total";
+    var tdT = document.createElement("td");
+    tdT.textContent = "Total fees";
+    var tdTV = document.createElement("td");
+    tdTV.className = "n";
+    tdTV.textContent = "-" + money(m.totalFees) + "  (" + pct(m.effRate) + ")";
+    trT.appendChild(tdT); trT.appendChild(tdTV);
+    body.appendChild(trT);
+
+    $("feeHint").textContent = "Item revenue " + money(m.goods - i.ship) + " + shipping " + money(i.ship) +
+      (i.tax > 0 ? " + tax " + money(i.tax) + " (remitted, so it is not in the payout)" : "") + ".";
+
+    $("orderCountOut").textContent = i.orders;
+    $("mRev").textContent = money(m.goods * i.orders);
+    $("mFees").textContent = "-" + money(m.totalFees * i.orders);
+    $("mNet").textContent = money(m.net * i.orders);
+
+    renderCompare(i, m);
+    state.m = m; state.i = i;
+  }
+
+  function renderCompare(i, current) {
+    var combos = [
+      { plan: "basic", proc: "shopify" },
+      { plan: "grow", proc: "shopify" },
+      { plan: "advanced", proc: "shopify" },
+      { plan: "basic", proc: "stripe" },
+      { plan: "none", proc: "stripe" },
+      { plan: "none", proc: "paypal_checkout" }
+    ];
+    var calc = combos.map(function (c) {
+      var m = model(i, c.plan, c.proc);
+      var name = (c.plan === "none" ? "No platform" : PLANS[c.plan].label) + " + " + PROCESSORS[c.proc].label;
+      return { name: name, fees: m.totalFees, eff: m.effRate, net: m.net };
+    });
+    var best = Math.max.apply(null, calc.map(function (c) { return c.net; }));
+
+    var body = $("compareBody");
+    body.textContent = "";
+    calc.forEach(function (c) {
+      var tr = document.createElement("tr");
+      var t1 = document.createElement("td");
+      t1.textContent = c.name;
+      var t2 = document.createElement("td"); t2.className = "n"; t2.textContent = money(c.fees);
+      var t3 = document.createElement("td"); t3.className = "n"; t3.textContent = pct(c.eff);
+      var t4 = document.createElement("td"); t4.className = "n";
+      t4.textContent = money(c.net);
+      if (c.net === best) { t4.className = "n best"; t4.textContent = money(c.net) + " ✓"; }
+      tr.appendChild(t1); tr.appendChild(t2); tr.appendChild(t3); tr.appendChild(t4);
+      body.appendChild(tr);
+    });
+
+    var b = PLANS.basic, g = PLANS.grow, a = PLANS.advanced;
+    var bg = (g.monthly - b.monthly) / ((b.pct - g.pct) / 100);
+    var ga = (a.monthly - g.monthly) / ((g.pct - a.pct) / 100);
+    $("compareNote").textContent =
+      "Break-even between plans at these rates: Grow overtakes Basic once monthly card volume passes " + money(bg) +
+      " (extra " + money(g.monthly - b.monthly) + " a month for 0.2 fewer points), and Advanced overtakes Grow past " +
+      money(ga) + ". Below those volumes the cheaper plan keeps more, whatever the headline rate says.";
+  }
+
+  var state = {};
+
+  function summary() {
+    var m = state.m, i = state.i;
+    if (!m) { return ""; }
+    var lines = [
+      "OpsCraft fee check",
+      "Order: " + money(m.goods) + " (" + i.units + " × " + money(i.price) + (i.ship > 0 ? " + " + money(i.ship) + " shipping" : "") + ")" + (i.tax > 0 ? " + " + money(i.tax) + " tax remitted" : ""),
+      "Setup: " + m.planLabel + " + " + m.procLabel + (i.intl ? " · international card" : "") + (m.convPct > 0 ? " · " + m.convPct + "% conversion" : ""),
+      "Processing: " + pct(m.pctTotal) + " + " + money(m.fixed) + " = -" + money(m.processingPct + m.processingFixed),
+      m.tpr > 0 ? "Third-party fee " + m.tpr + "% = -" + money(m.thirdParty) : "Third-party fee: none",
+      "Plan share: " + money(m.monthly) + " ÷ " + m.ordersPerMonth + " = -" + money(m.planShare),
+      "Total fees: -" + money(m.totalFees) + " (" + pct(m.effRate) + " effective)",
+      "Net payout: " + money(m.net),
+      "Monthly at " + i.orders + " orders: " + money(m.net * i.orders),
+      "Calculated with opscraft-toolkit/fee-calculator.html"
+    ];
+    return lines.join("\n");
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? resolve() : reject(new Error("copy failed")); }
+      catch (e) { reject(e); }
+      finally { document.body.removeChild(ta); }
+    });
+  }
+
+  $("copyBtn").addEventListener("click", function () {
+    copyText(summary()).then(function () {
+      $("copyState").textContent = "Copied to clipboard.";
+      setTimeout(function () { $("copyState").textContent = ""; }, 2600);
+    }).catch(function () {
+      $("copyState").textContent = "Could not copy — select the text on the page instead.";
+    });
+  });
+
+  // One-click starting points. Each writes the selects and recalculates.
+  function applyPreset(cfg) {
+    Object.keys(cfg).forEach(function (k) { $(k).value = cfg[k]; });
+    render();
+  }
+  var PRESETS = {
+    presetUs:     { plan: "basic", processor: "shopify", intl: "domestic", conv: "0" },
+    presetAbroad: { plan: "basic", processor: "shopify", intl: "international", conv: "1.5" },
+    presetStripe: { plan: "none", processor: "stripe", intl: "international", conv: "1" },
+    presetPaypal: { plan: "none", processor: "paypal_checkout", intl: "international", conv: "4" }
+  };
+  Object.keys(PRESETS).forEach(function (id) {
+    $(id).addEventListener("click", function (e) {
+      if (e && e.preventDefault) { e.preventDefault(); }
+      applyPreset(PRESETS[id]);
+    });
+  });
+
+  // Recalculate on any change, so the page works with keyboard, paste and autofill alike.
+  document.getElementById("form").addEventListener("input", render);
+  document.getElementById("form").addEventListener("change", render);
+  document.getElementById("form").addEventListener("submit", function (e) { e.preventDefault(); });
+
+  render();
+})();
+</script>
+</body>
+</html>
